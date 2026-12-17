@@ -44,7 +44,7 @@ internal fun contact(
 ): RecipientContact =
     RecipientContact(
         email = EmailAddress.of("ada@example.test").getOrNull(),
-        phone = PhoneNumber.of("+5511987654321").getOrNull(),
+        phone = PhoneNumber.of("+12025550121").getOrNull(),
         phoneVerified = sms,
         channels =
             if (sms) {
@@ -294,7 +294,7 @@ class AttemptDeliverySpec :
             world.text.sent shouldHaveSize 1
             world.text.sent
                 .single()
-                .to.value shouldBe "+5511987654321"
+                .to.value shouldBe "+12025550121"
         }
 
         test("a failing channel is retried with increasing delay, then failed and published once") {

@@ -89,8 +89,8 @@ open clarification items remain. Nothing here has been executed.
   adds a contact link to the same advisory form.
 - **Rationale**: It is the hosting service's built-in private channel (spec assumption), needs no mailbox
   or key management, and keeps reports and fixes in a private advisory.
-- **Alternatives considered**: a security mailbox (exposes a personal address, needs PGP for confidential
-  detail); no channel (violates FR-008).
+- **Alternatives considered**: a security mailbox (exposes a personal address, needs PGP for report
+  details); no channel (violates FR-008).
 
 ## 6. Repository Topics
 

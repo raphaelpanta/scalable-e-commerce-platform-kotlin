@@ -106,14 +106,14 @@ class ValuesSpec :
             checkAll(Arb.pattern("\\+[1-9][0-9]{7,14}")) { raw ->
                 PhoneNumber.of(" $raw ").value().value shouldBe raw
             }
-            listOf("+0123456789", "5511987654321", "+1234567", "+1234567890123456", "+55 11 98765", "").forEach {
+            listOf("+0123456789", "12025550121", "+1234567", "+1234567890123456", "+1 202 555", "").forEach {
                 PhoneNumber.of(it).error() shouldBe
                     FieldError("phoneNumber", "must be in E.164 format (+ and 8 to 15 digits)")
             }
             PhoneNumber.of("+12345678").value().value shouldBe "+12345678"
             PhoneNumber.of("+123456789012345").value().value shouldBe "+123456789012345"
             PhoneNumber.of("x", "phone").error().field shouldBe "phone"
-            phone("+5511987654321").toString() shouldBe "***21"
+            phone("+12025550121").toString() shouldBe "***21"
         }
 
         test("roles, statuses and channels round-trip through their codes") {

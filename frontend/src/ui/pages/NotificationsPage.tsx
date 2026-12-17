@@ -19,7 +19,7 @@ import { PreferencesForm } from '../components/PreferencesForm.tsx';
 import { QueryBoundary } from '../components/QueryBoundary.tsx';
 import { TextField } from '../components/TextField.tsx';
 
-const PHONE_FORMAT_MESSAGE = 'Enter the number in international format, for example +351912345678.';
+const PHONE_FORMAT_MESSAGE = 'Enter the number in international format, for example +12025550178.';
 const CODE_FORMAT_MESSAGE = 'Enter the six digits of the code.';
 
 type Failure = { readonly error: unknown };
@@ -110,7 +110,7 @@ function PhoneVerification({
           type="tel"
           autoComplete="tel"
           inputMode="tel"
-          hint="International format, for example +351912345678."
+          hint="International format, for example +12025550178."
           value={phone}
           disabled={request.isPending}
           error={clientError?.field === 'phone' ? clientError.message : undefined}

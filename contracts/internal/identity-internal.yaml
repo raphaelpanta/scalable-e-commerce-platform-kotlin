@@ -88,7 +88,7 @@ paths:
                   value: {accountId: 7c1d4f3e-0a52-4c0b-8d3a-1e2f3a4b5c6d, email: ada@example.test, phoneVerified: false, channels: [email], anonymised: false}
                 smsOptedIn:
                   summary: SMS opted in with a verified number
-                  value: {accountId: 3b5d7f91-2c4e-4a68-9b0d-1f3a5c7e9b24, email: grace@example.test, phoneNumber: '+5511987654321', phoneVerified: true, channels: [email, sms], anonymised: false}
+                  value: {accountId: 3b5d7f91-2c4e-4a68-9b0d-1f3a5c7e9b24, email: grace@example.test, phoneNumber: '+12025550121', phoneVerified: true, channels: [email, sms], anonymised: false}
                 anonymised:
                   summary: Anonymised account
                   value: {accountId: c8a6e4d2-0b9f-4c71-8a35-6e2d4f8b1c07, email: anon-4f9c2d71@anonymised.invalid, phoneVerified: false, channels: [], anonymised: true}

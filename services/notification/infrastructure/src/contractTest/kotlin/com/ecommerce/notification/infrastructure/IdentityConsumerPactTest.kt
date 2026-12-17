@@ -108,7 +108,7 @@ class IdentityConsumerPactTest {
             mapOf(
                 "accountId" to GRACE,
                 "email" to "grace@example.test",
-                "phoneNumber" to "+5511987654321",
+                "phoneNumber" to "+12025550121",
                 "phoneVerified" to true,
                 "channels" to listOf("email", "sms"),
             ),
@@ -116,7 +116,7 @@ class IdentityConsumerPactTest {
         ) { body ->
             body.stringValue("accountId", GRACE)
             body.stringValue("email", "grace@example.test")
-            body.stringValue("phoneNumber", "+5511987654321")
+            body.stringValue("phoneNumber", "+12025550121")
             body.booleanValue("phoneVerified", true)
             body.array("channels") {
                 it.stringValue("email")
@@ -245,7 +245,7 @@ class IdentityConsumerPactTest {
             ContactLookup.Found(
                 contact(
                     "grace@example.test",
-                    "+5511987654321",
+                    "+12025550121",
                     setOf(NotificationChannel.EMAIL, NotificationChannel.SMS),
                 ),
             )

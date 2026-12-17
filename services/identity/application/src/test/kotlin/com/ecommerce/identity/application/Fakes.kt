@@ -40,7 +40,7 @@ fun <E, T> Either<E, T>.error(): E = fold({ it }, { fail("expected an error but 
 
 fun email(raw: String = ADA): Email = Email.of(raw).value()
 
-fun phone(raw: String = "+5511987654321"): PhoneNumber = PhoneNumber.of(raw).value()
+fun phone(raw: String = "+12025550121"): PhoneNumber = PhoneNumber.of(raw).value()
 
 /** Opaque tokens `aaaa...`, `bbbb...` in order; codes `100000`, `100001` in order. */
 class FakeSecrets : Secrets {

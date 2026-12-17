@@ -46,7 +46,7 @@ internal object Storefront {
     const val RESET_TOKEN = "tok-reset-000000000000000000000000000000000"
     const val REFRESH_TOKEN = "tok-refresh-0000000000000000000000000000000"
 
-    const val PHONE = "+351912345678"
+    const val PHONE = "+12025550178"
     const val PHONE_CODE = "123456"
     const val EMAIL_CHANNEL = "email"
 

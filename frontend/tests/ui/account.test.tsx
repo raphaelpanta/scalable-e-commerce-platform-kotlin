@@ -498,11 +498,11 @@ describe('Notification preferences (FR-010)', () => {
     renderApp('/account/notifications', shopper);
     await screen.findByRole('checkbox', { name: 'Email' });
 
-    await user.type(screen.getByLabelText('Phone number'), '912345678');
+    await user.type(screen.getByLabelText('Phone number'), '2025550178');
     await user.click(screen.getByRole('button', { name: 'Send code' }));
     expect(
       await screen.findByText(
-        'Enter the number in international format, for example +351912345678.',
+        'Enter the number in international format, for example +12025550178.',
       ),
     ).toBeVisible();
     expect(identityServer.requests.filter((r) => r.url.endsWith('/phone-verifications'))).toEqual(
@@ -510,7 +510,7 @@ describe('Notification preferences (FR-010)', () => {
     );
 
     await user.clear(screen.getByLabelText('Phone number'));
-    await user.type(screen.getByLabelText('Phone number'), '+351 912 345 678');
+    await user.type(screen.getByLabelText('Phone number'), '+1 202 555 0178');
     await user.click(screen.getByRole('button', { name: 'Send code' }));
     expect(await screen.findByText(`We sent a code to ${PHONE_NUMBER}.`)).toBeVisible();
     expect(identityServer.pendingPhone).toBe(PHONE_NUMBER);

@@ -36,7 +36,7 @@ class PiiMaskingSpec :
 
         test("emails, phone numbers, addresses and tokens are masked in log lines") {
             val email = Email.of("ada.lovelace@example.com").shouldBeValid()
-            val phone = PhoneNumber.of("+5511987654321").shouldBeValid()
+            val phone = PhoneNumber.of("+12025550121").shouldBeValid()
             val address =
                 PostalAddress
                     .of("Ada Lovelace", "12 Analytical Street", "Flat 2", "London", "England", "N1 9GU", "GB")
@@ -54,8 +54,8 @@ class PiiMaskingSpec :
             val text = logged()
             listOf(
                 "ada.lovelace",
-                "5511987654321",
-                "987654321",
+                "12025550121",
+                "2025550121",
                 "Ada Lovelace",
                 "Lovelace",
                 "Analytical",
@@ -100,7 +100,7 @@ class PiiMaskingSpec :
             PiiMasking.mask("Ada") shouldBe "A***"
             PiiMasking.maskEmail("ada@example.com") shouldBe "a***@example.com"
             PiiMasking.maskEmail("no-at-sign") shouldBe "***"
-            PiiMasking.maskAllButLast("+5511987654321", 2) shouldBe "***21"
+            PiiMasking.maskAllButLast("+12025550121", 2) shouldBe "***21"
             PiiMasking.maskAllButLast("12", 2) shouldBe "***"
         }
     })

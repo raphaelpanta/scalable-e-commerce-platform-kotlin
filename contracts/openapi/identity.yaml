@@ -367,7 +367,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/NotificationPreferences' }
-              example: { channels: [email, sms], phoneNumber: '+351912345678', phoneVerified: true }
+              example: { channels: [email, sms], phoneNumber: '+12025550178', phoneVerified: true }
         '401': { $ref: '#/components/responses/Unauthorized' }
     put:
       operationId: updateOwnNotificationPreferences

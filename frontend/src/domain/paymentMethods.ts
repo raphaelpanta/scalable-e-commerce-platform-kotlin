@@ -20,21 +20,27 @@ export type PaymentMethod = {
 export const PAYMENT_METHODS_SCOPE =
   'Local development payment methods: a simulated provider, no real card and no card number.';
 
+const METHOD_NAMES: Readonly<Record<PaymentMethodId, string>> = {
+  tok_sim_approve_4242: 'Simulated card that is approved',
+  tok_sim_decline_0001: 'Simulated card that is declined',
+  tok_sim_unreachable: 'Simulated card with an unreachable provider',
+};
+
 export const PAYMENT_METHODS: readonly PaymentMethod[] = [
   {
     id: 'tok_sim_approve_4242',
-    label: 'Simulated card that is approved',
+    label: METHOD_NAMES.tok_sim_approve_4242,
     description: 'The simulated provider approves the payment and the order is confirmed.',
   },
   {
     id: 'tok_sim_decline_0001',
-    label: 'Simulated card that is declined',
+    label: METHOD_NAMES.tok_sim_decline_0001,
     description:
       'The simulated provider declines the payment; the order is cancelled and the cart kept.',
   },
   {
     id: 'tok_sim_unreachable',
-    label: 'Simulated card with an unreachable provider',
+    label: METHOD_NAMES.tok_sim_unreachable,
     description:
       'The provider does not answer: the payment stays pending until it is retried or the payment window ends.',
   },

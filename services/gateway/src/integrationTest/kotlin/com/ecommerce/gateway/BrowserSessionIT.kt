@@ -47,6 +47,7 @@ private const val JWKS_PATH = "/.well-known/jwks.json"
 private const val SIGN_IN = "/api/v1/identity/sessions"
 private const val REFRESH = "/api/v1/identity/sessions/refresh"
 private const val SIGN_OUT = "/api/v1/identity/sessions/current"
+private const val PASSPHRASE = "S3cure-passphrase!"
 private const val PROFILE = "/api/v1/identity/accounts/me"
 private const val BROWSER_SESSION = "X-Browser-Session"
 private const val SESSION_COOKIE = "session"
@@ -124,7 +125,7 @@ class BrowserSessionIT(
             .uri(SIGN_IN)
             .contentType(MediaType.APPLICATION_JSON)
             .apply { if (browserMode) header(BROWSER_SESSION, "cookie") }
-            .bodyValue("""{"email":"ana@example.com","password":"S3cure-passphrase!"}""")
+            .bodyValue("""{"email":"ana@example.com","password":"$PASSPHRASE"}""")
             .exchange()
 
     /** The `Set-Cookie` values of a response, by cookie name. */
@@ -349,7 +350,7 @@ class BrowserSessionIT(
                 .header(BROWSER_SESSION, "cookie")
                 .header("X-Forwarded-Proto", "https")
                 .contentType(MediaType.APPLICATION_JSON)
-                .bodyValue("""{"email":"ana@example.com","password":"S3cure-passphrase!"}""")
+                .bodyValue("""{"email":"ana@example.com","password":"$PASSPHRASE"}""")
                 .exchange()
                 .expectStatus()
                 .isOk

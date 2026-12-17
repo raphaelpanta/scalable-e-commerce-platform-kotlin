@@ -127,7 +127,7 @@ class IdentityPurgeIT(
     ) {
         execute(
             "INSERT INTO phone_verification (account_id, phone_number, code_hash, issued_at, expires_at, attempts) " +
-                "VALUES (:accountId, '+5511900000000', :hash, :issued, :expires, 0)",
+                "VALUES (:accountId, '+12025550100', :hash, :issued, :expires, 0)",
             mapOf(
                 "accountId" to accountId,
                 "hash" to Digests.sha256Hex(accountId.toString()),

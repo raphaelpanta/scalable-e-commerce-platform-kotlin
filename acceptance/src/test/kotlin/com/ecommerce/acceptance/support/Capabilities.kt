@@ -111,7 +111,7 @@ class Capabilities(
 
     private companion object {
         const val PRICE = 1000L
-        const val PHONE = "+5511999990000"
+        const val PHONE = "+12025550100"
         val EMAIL_ONLY = mapOf("channels" to listOf("email"))
         val SHIPPED = mapOf("orderStatus" to "shipped")
 

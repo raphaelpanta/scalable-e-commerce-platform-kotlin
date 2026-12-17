@@ -25,7 +25,7 @@ export const GENERIC_REGISTRATION_MESSAGE =
 export const VALID_TOKEN = 'tok-valid';
 export const RESET_TOKEN = 'tok-reset';
 export const GENERIC_RESET_MESSAGE = 'If the address is registered, a reset message has been sent.';
-export const PHONE_NUMBER = '+351912345678';
+export const PHONE_NUMBER = '+12025550178';
 export const PHONE_CODE = '123456';
 
 export const homeAddress: Address = {

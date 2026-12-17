@@ -23,7 +23,7 @@ object OrderFixtures {
 
     val ADDRESS =
         DeliveryAddress("Ada Lovelace", "12 Analytical Street", "Flat 2", "London", "England", "N1 9GU", "GB")
-    val RECIPIENT = Recipient("ada@example.test", "+5511987654321", listOf(Channel.EMAIL, Channel.SMS))
+    val RECIPIENT = Recipient("ada@example.test", "+12025550121", listOf(Channel.EMAIL, Channel.SMS))
 
     fun line(
         priceMinor: Long = 14900,

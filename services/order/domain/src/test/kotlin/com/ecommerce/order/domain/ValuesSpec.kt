@@ -117,7 +117,7 @@ class ValuesSpec :
                 DeliveryAddress("[redacted]", "[redacted]", null, "[redacted]", null, "[redacted]", "GB")
             OrderFixtures.RECIPIENT.toString() shouldNotContain "ada@"
             Recipient.of("a@b.test", null, emptyList()).channels shouldBe listOf(Channel.EMAIL)
-            Recipient.of("a@b.test", "+5511987654321", listOf(Channel.SMS, Channel.SMS)).channels shouldBe
+            Recipient.of("a@b.test", "+12025550121", listOf(Channel.SMS, Channel.SMS)).channels shouldBe
                 listOf(Channel.SMS)
             shouldThrow<IllegalArgumentException> { Recipient("a@b.test", null, emptyList()) }
         }

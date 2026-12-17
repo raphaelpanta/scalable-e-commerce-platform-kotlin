@@ -21,7 +21,7 @@ fun <E, T> Either<E, T>.error(): E = fold({ it }, { fail("expected an error but 
 
 fun email(raw: String = "ada@example.test"): Email = Email.of(raw).value()
 
-fun phone(raw: String = "+5511987654321"): PhoneNumber = PhoneNumber.of(raw).value()
+fun phone(raw: String = "+12025550121"): PhoneNumber = PhoneNumber.of(raw).value()
 
 fun accountId(): AccountId = AccountId(UUID.randomUUID())
 

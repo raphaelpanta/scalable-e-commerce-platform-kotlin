@@ -17,12 +17,12 @@ import { server } from '../msw/server.ts';
 const OPERATOR = { kind: 'signedIn', roles: ['shopper', 'operator'] } as const;
 const SHOPPER = { kind: 'signedIn', roles: ['shopper'] } as const;
 
-const PLACED = '11111111-1111-4111-8111-111111111111';
-const PENDING = '22222222-2222-4222-8222-222222222222';
-const SHIPPED = '33333333-3333-4333-8333-333333333333';
-const CANCELLED = '44444444-4444-4444-8444-444444444444';
-const PREPARING = '55555555-5555-4555-8555-555555555555';
-const DELIVERED = '66666666-6666-4666-8666-666666666666';
+const PLACED = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+const PENDING = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+const SHIPPED = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+const CANCELLED = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+const PREPARING = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+const DELIVERED = 'ffffffff-ffff-4fff-8fff-ffffffffffff';
 
 function arm(): void {
   consoleServer.serveList = true;
@@ -115,17 +115,17 @@ describe('/console/orders', () => {
     const table = await screen.findByRole('table', { name: 'Orders' });
     const rows = within(table).getAllByRole('row').slice(1);
     expect(rows.map((row) => within(row).getByRole('link').textContent)).toEqual([
-      '11111111',
-      '22222222',
-      '33333333',
-      '44444444',
+      'aaaaaaaa',
+      'bbbbbbbb',
+      'cccccccc',
+      'dddddddd',
     ]);
-    expect(within(rowOf(table, '11111111')).getByText('Placed')).toBeVisible();
-    expect(within(rowOf(table, '11111111')).getByText('Approved')).toBeVisible();
-    expect(within(rowOf(table, '22222222')).getByText('Awaiting payment')).toBeVisible();
-    expect(within(rowOf(table, '33333333')).getByText('Shipped')).toBeVisible();
-    expect(within(rowOf(table, '44444444')).getByText('Cancelled')).toBeVisible();
-    expect(within(rowOf(table, '11111111')).getByRole('link')).toHaveAttribute(
+    expect(within(rowOf(table, 'aaaaaaaa')).getByText('Placed')).toBeVisible();
+    expect(within(rowOf(table, 'aaaaaaaa')).getByText('Approved')).toBeVisible();
+    expect(within(rowOf(table, 'bbbbbbbb')).getByText('Awaiting payment')).toBeVisible();
+    expect(within(rowOf(table, 'cccccccc')).getByText('Shipped')).toBeVisible();
+    expect(within(rowOf(table, 'dddddddd')).getByText('Cancelled')).toBeVisible();
+    expect(within(rowOf(table, 'aaaaaaaa')).getByRole('link')).toHaveAttribute(
       'href',
       `/console/orders/${PLACED}`,
     );
@@ -145,7 +145,7 @@ describe('/console/orders', () => {
     await waitFor(() => {
       expect(within(table).getAllByRole('row')).toHaveLength(2);
     });
-    expect(within(table).getByRole('link', { name: '33333333' })).toBeVisible();
+    expect(within(table).getByRole('link', { name: 'cccccccc' })).toBeVisible();
     expect(consoleServer.listings.at(-1)?.get('orderStatus')).toBe('shipped');
 
     await user.selectOptions(screen.getByLabelText('Filter by status'), 'All statuses');
@@ -190,8 +190,8 @@ describe('/console/orders', () => {
     });
     await waitFor(() => {
       const table = screen.getByRole('table', { name: 'Orders' });
-      expect(within(table).getByRole('link', { name: '33333333' })).toBeVisible();
-      expect(within(table).queryByRole('link', { name: '11111111' })).not.toBeInTheDocument();
+      expect(within(table).getByRole('link', { name: 'cccccccc' })).toBeVisible();
+      expect(within(table).queryByRole('link', { name: 'aaaaaaaa' })).not.toBeInTheDocument();
     });
     expect(consoleServer.listings.at(-1)?.get('page')).toBe('1');
   });
@@ -280,10 +280,10 @@ describe('/console/orders/:id', () => {
     const user = userEvent.setup();
     await openConsoleOrder(PREPARING);
     await user.click(screen.getByRole('button', { name: 'Mark as shipped' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Mark order 55555555 as shipped?' });
+    const dialog = await screen.findByRole('dialog', { name: 'Mark order eeeeeeee as shipped?' });
     expect(consoleServer.transitions).toHaveLength(0);
     await user.click(within(dialog).getByRole('button', { name: 'Mark as shipped' }));
-    expect(await screen.findByText('Order 55555555 is now Shipped.')).toBeVisible();
+    expect(await screen.findByText('Order eeeeeeee is now Shipped.')).toBeVisible();
     expect(consoleServer.transitions).toEqual([{ orderId: PREPARING, orderStatus: 'shipped' }]);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     const statuses = screen.getByText('Order status', { exact: true }).nextElementSibling;
@@ -301,7 +301,7 @@ describe('/console/orders/:id', () => {
     const user = userEvent.setup();
     await openConsoleOrder(PLACED);
     await user.click(screen.getByRole('button', { name: 'Cancel order' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Cancel order 11111111?' });
+    const dialog = await screen.findByRole('dialog', { name: 'Cancel order aaaaaaaa?' });
     await user.click(within(dialog).getByRole('button', { name: 'Keep the order' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(consoleServer.transitions).toHaveLength(0);
@@ -312,9 +312,9 @@ describe('/console/orders/:id', () => {
     const user = userEvent.setup();
     await openConsoleOrder(PLACED);
     await user.click(screen.getByRole('button', { name: 'Cancel order' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Cancel order 11111111?' });
+    const dialog = await screen.findByRole('dialog', { name: 'Cancel order aaaaaaaa?' });
     await user.click(within(dialog).getByRole('button', { name: 'Cancel the order' }));
-    expect(await screen.findByText('Order 11111111 is now Cancelled.')).toBeVisible();
+    expect(await screen.findByText('Order aaaaaaaa is now Cancelled.')).toBeVisible();
     expect(consoleServer.transitions).toEqual([{ orderId: PLACED, orderStatus: 'cancelled' }]);
     expect(screen.getByText('Order status', { exact: true }).nextElementSibling).toHaveTextContent(
       'Cancelled (cancelled by the store)',

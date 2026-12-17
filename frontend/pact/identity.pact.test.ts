@@ -39,7 +39,7 @@ const PREFERENCES = '/api/v1/identity/accounts/me/notification-preferences';
 const PHONE_VERIFICATIONS = '/api/v1/identity/accounts/me/phone-verifications';
 const PASSWORD_RESETS = '/api/v1/identity/password-resets';
 const RESET_MESSAGE = 'If the address is registered, a reset message has been sent.';
-const PHONE = '+351912345678';
+const PHONE = '+12025550178';
 const PHONE_CODE = '123456';
 const GENERIC_MESSAGE = 'If the address can be registered, a verification message has been sent.';
 // Token fixtures (pact-matrix.md, identity section): the family the provider state names, padded to the 43

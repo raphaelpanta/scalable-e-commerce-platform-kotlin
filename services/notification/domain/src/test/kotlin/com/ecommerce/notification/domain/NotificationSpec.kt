@@ -439,7 +439,7 @@ class ContactSpec :
                 phone?.digits shouldBe raw.removePrefix("+")
                 phone.toString() shouldNotContain raw
             }
-            listOf("5511987654321", "+0511987654321", "+1234567", "+1234567890123456", "+55 11 98765").forEach {
+            listOf("12025550121", "+02025550121", "+1234567", "+1234567890123456", "+1 202 555").forEach {
                 PhoneNumber.of(it).leftOrNull() shouldBe "phone must be in E.164 format"
             }
             PhoneNumber.of("+12345678").isRight() shouldBe true

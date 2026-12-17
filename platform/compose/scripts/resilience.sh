@@ -132,11 +132,13 @@ stop_browse_loop() {
   fi
 }
 
+WRONG_PASSPHRASE='Wrong-passphrase!1'
+
 # sign_in_status <n>: POST /sessions through the gateway with an unknown e-mail address and a wrong password.
 sign_in_status() {
   curl -s -o /dev/null -w '%{http_code}' --connect-timeout 2 --max-time 8 -X POST \
     -H 'Content-Type: application/json' -H "X-Correlation-Id: resilience-post-$$-$1" \
-    --data "{\"email\":\"resilience-$$-$1@ecommerce.example\",\"password\":\"Wrong-Passw0rd!2026\"}" \
+    --data "{\"email\":\"resilience-$$-$1@ecommerce.example\",\"password\":\"$WRONG_PASSPHRASE\"}" \
     "$GATEWAY_URL/api/v1/identity/sessions" || true
 }
 

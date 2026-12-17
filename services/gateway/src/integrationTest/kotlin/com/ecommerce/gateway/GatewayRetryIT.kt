@@ -34,6 +34,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
 private const val JWKS = "/.well-known/jwks.json"
+private const val WRONG_PASSPHRASE = "wrong-password"
 
 /** One attempt plus the two retries of the `Retry` filters of application.yml. */
 private const val RETRIED_ATTEMPTS = 3
@@ -84,7 +85,7 @@ class GatewayRetryIT(
             .post()
             .uri("/api/v1/identity/sessions")
             .contentType(MediaType.APPLICATION_JSON)
-            .bodyValue("""{"email":"nobody@example.com","password":"wrong-password"}""")
+            .bodyValue("""{"email":"nobody@example.com","password":"$WRONG_PASSPHRASE"}""")
             .exchange()
             .expectProblem(HttpStatus.SERVICE_UNAVAILABLE, "unavailable")
 

@@ -38,7 +38,7 @@ object PiiMasking {
         return if (at < 0) MASK else mask(value.substring(0, at)) + value.substring(at)
     }
 
-    /** Masks all but the last [visible] characters (`+5511987654321` -> `***21`). */
+    /** Masks all but the last [visible] characters (`+12025550121` -> `***21`). */
     fun maskAllButLast(
         value: String,
         visible: Int,

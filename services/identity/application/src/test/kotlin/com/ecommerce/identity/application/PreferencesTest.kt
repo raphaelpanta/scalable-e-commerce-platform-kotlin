@@ -41,7 +41,7 @@ class PreferencesTest :
             val harness = Harness()
             val ada = harness.shopper()
 
-            RequestPhoneVerification(harness.store)(ada.id, " +5511987654321 ").value()
+            RequestPhoneVerification(harness.store)(ada.id, " +12025550121 ").value()
 
             val (to, text) = harness.sms.sent.single()
             to shouldBe phone()
@@ -66,15 +66,15 @@ class PreferencesTest :
             val harness = Harness()
             val ada = harness.shopper()
             val request = RequestPhoneVerification(harness.store)
-            request(ada.id, "+5511987654321").value()
+            request(ada.id, "+12025550121").value()
             harness.clock.advance(Duration.ofSeconds(10))
 
-            request(ada.id, "+5511987654321").error() shouldBe IdentityError.Throttled(Duration.ofSeconds(20))
+            request(ada.id, "+12025550121").error() shouldBe IdentityError.Throttled(Duration.ofSeconds(20))
             harness.clock.advance(Duration.ofSeconds(20))
-            request(ada.id, "+5511900000000").value()
+            request(ada.id, "+12025550100").value()
 
             harness.sms.sent.size shouldBe 2
-            harness.preferences.verifications[ada.id]?.phone shouldBe phone("+5511900000000")
+            harness.preferences.verifications[ada.id]?.phone shouldBe phone("+12025550100")
         }
 
         test("malformed numbers and codes are 400s; unknown accounts are refused; a refused SMS is unavailable") {
@@ -87,14 +87,14 @@ class PreferencesTest :
                 )
             ConfirmPhoneVerification(harness.store)(ada.id, "12").error() shouldBe
                 IdentityError.Malformed(listOf(FieldError("code", "must be 6 digits")))
-            RequestPhoneVerification(harness.store)(AccountId(UUID.randomUUID()), "+5511987654321").error() shouldBe
+            RequestPhoneVerification(harness.store)(AccountId(UUID.randomUUID()), "+12025550121").error() shouldBe
                 IdentityError.AccountNotFound
             ConfirmPhoneVerification(harness.store)(AccountId(UUID.randomUUID()), "123456").error() shouldBe
                 IdentityError.AccountNotFound
             ConfirmPhoneVerification(harness.store)(ada.id, "123456").error() shouldBe
                 IdentityError.NoPendingPhoneVerification
             harness.sms.accepting = false
-            RequestPhoneVerification(harness.store)(ada.id, "+5511987654321").error() shouldBe
+            RequestPhoneVerification(harness.store)(ada.id, "+12025550121").error() shouldBe
                 IdentityError.SmsUnavailable
             harness.sms.sent.shouldBeEmpty()
         }
@@ -102,7 +102,7 @@ class PreferencesTest :
         test("wrong codes use attempts up, and the pending number stays unverified") {
             val harness = Harness()
             val ada = harness.shopper()
-            RequestPhoneVerification(harness.store)(ada.id, "+5511987654321").value()
+            RequestPhoneVerification(harness.store)(ada.id, "+12025550121").value()
             val confirm = ConfirmPhoneVerification(harness.store)
 
             repeat(PhoneVerification.MAX_ATTEMPTS) {
@@ -113,7 +113,7 @@ class PreferencesTest :
             harness.preferences.preferences[ada.id].shouldBeNull()
 
             harness.clock.advance(Duration.ofMinutes(1))
-            RequestPhoneVerification(harness.store)(ada.id, "+5511987654321").value()
+            RequestPhoneVerification(harness.store)(ada.id, "+12025550121").value()
             harness.clock.advance(Duration.ofMinutes(10))
             confirm(ada.id, "100001").error() shouldBe IdentityError.CodeExpired
             harness.preferences.verifications[ada.id]?.attempts shouldBe 0

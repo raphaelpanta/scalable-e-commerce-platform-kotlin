@@ -100,8 +100,8 @@ class ValuesSpec :
 
         test("a recipient never shows its contact data") {
             val recipient =
-                Recipient(AccountId(UUID.randomUUID()), "ada@example.test", "+5511999990000", listOf("email"))
+                Recipient(AccountId(UUID.randomUUID()), "ada@example.test", "+12025550100", listOf("email"))
             recipient.toString() shouldNotContain "ada@example.test"
-            recipient.toString() shouldNotContain "+5511999990000"
+            recipient.toString() shouldNotContain "+12025550100"
         }
     })

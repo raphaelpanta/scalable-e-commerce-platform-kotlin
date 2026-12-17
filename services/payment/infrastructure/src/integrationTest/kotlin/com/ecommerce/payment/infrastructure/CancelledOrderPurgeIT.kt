@@ -33,7 +33,7 @@ class CancelledOrderPurgeIT : PaymentIntegrationTest() {
     ) {
         column(
             "INSERT INTO cancelled_orders (order_id, account_id, email, phone, preferred_channels, recorded_at) " +
-                "VALUES (:id, :owner, 'ada@example.test', '+5511912345678', ARRAY['email','sms'], " +
+                "VALUES (:id, :owner, 'ada@example.test', '+12025550178', ARRAY['email','sms'], " +
                 "now() - CAST(:age AS interval)) RETURNING order_id",
             "id" to orderId,
             "owner" to UUID.randomUUID(),

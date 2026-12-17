@@ -104,9 +104,9 @@ data class Account(
 
     /**
      * The email was registered again (FR-004): while the account is still `unverified` the latest registrant's
-     * password [hash] replaces the stored one and the failure count is reset, which is safe because nobody can sign
-     * in to an unverified account yet and only whoever verifies the email gets to use it. A verified or deleted
-     * account is returned unchanged, so a repeated registration never touches a credential that is in use.
+     * password [hash] replaces the stored one and the failure count is reset. An unverified account cannot sign in,
+     * and it becomes usable only through the link sent to its email address. A verified or deleted account is
+     * returned unchanged, so a repeated registration never touches a credential that is in use.
      */
     fun reregister(hash: PasswordHash): Account = if (status == AccountStatus.UNVERIFIED) changePassword(hash) else this
 

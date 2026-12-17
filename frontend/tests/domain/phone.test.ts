@@ -24,14 +24,14 @@ describe('PhoneNumber (E.164, identity PhoneVerificationRequest)', () => {
     expect(PhoneNumber.parse('+1234567890123456')).toEqual({ ok: false, reason: 'invalid-format' });
     expect(PhoneNumber.parse('+0123456789')).toEqual({ ok: false, reason: 'invalid-format' });
     expect(PhoneNumber.parse('351912345678')).toEqual({ ok: false, reason: 'invalid-format' });
-    expect(PhoneNumber.parse('+35191234567a')).toEqual({ ok: false, reason: 'invalid-format' });
+    expect(PhoneNumber.parse('+1202555017a')).toEqual({ ok: false, reason: 'invalid-format' });
     expect(PhoneNumber.parse('+12345678').ok).toBe(true);
     expect(PhoneNumber.parse('+123456789012345').ok).toBe(true);
   });
 
   it('drops the spaces and hyphens typed between digits and trims the ends', () => {
-    const parsed = PhoneNumber.parse('  +351 912-345 678  ');
-    expect(parsed).toMatchObject({ ok: true, value: { value: '+351912345678' } });
+    const parsed = PhoneNumber.parse('  +1 202-555 0178  ');
+    expect(parsed).toMatchObject({ ok: true, value: { value: '+12025550178' } });
     expect(PhoneNumber.parse('   ')).toEqual({ ok: false, reason: 'empty' });
     expect(PhoneNumber.parse('')).toEqual({ ok: false, reason: 'empty' });
   });

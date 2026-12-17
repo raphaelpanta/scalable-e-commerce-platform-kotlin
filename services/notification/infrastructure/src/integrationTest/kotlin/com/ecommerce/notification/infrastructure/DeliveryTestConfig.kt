@@ -83,7 +83,7 @@ object IdentityStub {
 
     /**
      * Identity answers 503 to the first [failures] contact lookups of [accountId], then the email-only contact (a
-     * WireMock scenario per account, so that tests running in parallel do not share the outage).
+     * WireMock scenario per account, so that the outage of one test never reaches another running in parallel).
      */
     fun unavailableThenEmailOnly(
         identity: WireMockServer,

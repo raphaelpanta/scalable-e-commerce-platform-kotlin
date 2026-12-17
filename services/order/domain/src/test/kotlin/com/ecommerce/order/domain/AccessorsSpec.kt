@@ -35,7 +35,7 @@ class AccessorsSpec :
                 address.country,
             ) shouldBe listOf("Ada Lovelace", "12 Analytical Street", "Flat 2", "London", "England", "N1 9GU", "GB")
             OrderFixtures.RECIPIENT.email shouldBe "ada@example.test"
-            OrderFixtures.RECIPIENT.phone shouldBe "+5511987654321"
+            OrderFixtures.RECIPIENT.phone shouldBe "+12025550121"
             val change =
                 StatusChange.order(
                     OrderStatus.PLACED,

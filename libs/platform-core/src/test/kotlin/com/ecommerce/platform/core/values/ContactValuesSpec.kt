@@ -64,13 +64,13 @@ class PhoneNumberSpec :
             PhoneNumber.of("+123456789012345").isRight() shouldBe true
             PhoneNumber.of("+1234567890123456").leftOrNull() shouldBe reason
             PhoneNumber.of("+0234567890").leftOrNull() shouldBe reason
-            PhoneNumber.of("5511987654321").leftOrNull() shouldBe reason
-            PhoneNumber.of("+55 11 98765-4321").leftOrNull() shouldBe reason
+            PhoneNumber.of("12025550121").leftOrNull() shouldBe reason
+            PhoneNumber.of("+1 202 555-0121").leftOrNull() shouldBe reason
             PhoneNumber.of("x", "sms").leftOrNull()?.field shouldBe "sms"
         }
 
         test("toString shows only the last two digits") {
-            PhoneNumber.of("+5511987654321").shouldBeValid().toString() shouldBe "***21"
+            PhoneNumber.of("+12025550121").shouldBeValid().toString() shouldBe "***21"
         }
     })
 
