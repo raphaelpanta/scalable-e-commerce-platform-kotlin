@@ -110,7 +110,7 @@ class OrderLifecycleIT : OrderIntegrationTest() {
     @Test
     fun `preparing is refused while the payment is pending, and shoppers cannot transition`() {
         val shopper = stubs.checkoutOf(Shopper())
-        val orderId = body(placeOrder(shopper, UNREACHABLE_TOKEN).expectStatus().isAccepted)["id"].toString()
+        val orderId = body(placeOrder(shopper, UNREACHABLE_CARD).expectStatus().isAccepted)["id"].toString()
 
         transition(orderId, "preparing").expectOrderProblem(HttpStatus.CONFLICT, "invalid-transition")
         client
@@ -141,7 +141,7 @@ class OrderLifecycleIT : OrderIntegrationTest() {
     @Test
     fun `cancelling an unpaid order voids the payment and releases the stock`() {
         val shopper = stubs.checkoutOf(Shopper())
-        val orderId = body(placeOrder(shopper, UNREACHABLE_TOKEN).expectStatus().isAccepted)["id"].toString()
+        val orderId = body(placeOrder(shopper, UNREACHABLE_CARD).expectStatus().isAccepted)["id"].toString()
 
         body(cancel(orderId, shopper).expectStatus().isOk)["paymentStatus"] shouldBe "failed"
 
@@ -155,7 +155,7 @@ class OrderLifecycleIT : OrderIntegrationTest() {
     @Test
     fun `the expiry job cancels a payment pending for 30 minutes with PAYMENT_EXPIRED`() {
         val shopper = stubs.checkoutOf(Shopper())
-        val orderId = body(placeOrder(shopper, UNREACHABLE_TOKEN).expectStatus().isAccepted)["id"].toString()
+        val orderId = body(placeOrder(shopper, UNREACHABLE_CARD).expectStatus().isAccepted)["id"].toString()
         column(
             "UPDATE orders SET payment_expires_at = :past WHERE id = :id RETURNING id",
             "past" to Instant.now().minusSeconds(1),
@@ -173,7 +173,7 @@ class OrderLifecycleIT : OrderIntegrationTest() {
     @Test
     fun `a PaymentApproved event for a pending order approves it once, even when delivered twice`() {
         val shopper = stubs.checkoutOf(Shopper())
-        val orderId = body(placeOrder(shopper, UNREACHABLE_TOKEN).expectStatus().isAccepted)["id"].toString()
+        val orderId = body(placeOrder(shopper, UNREACHABLE_CARD).expectStatus().isAccepted)["id"].toString()
         val paymentId = UUID.randomUUID()
         val approved = paymentEvent(EventType.PaymentApproved, paymentId, orderId)
 
@@ -192,7 +192,7 @@ class OrderLifecycleIT : OrderIntegrationTest() {
     @Test
     fun `a PaymentDeclined event cancels a pending order with PAYMENT_FAILED`() {
         val shopper = stubs.checkoutOf(Shopper())
-        val orderId = body(placeOrder(shopper, UNREACHABLE_TOKEN).expectStatus().isAccepted)["id"].toString()
+        val orderId = body(placeOrder(shopper, UNREACHABLE_CARD).expectStatus().isAccepted)["id"].toString()
 
         send(paymentEvent(EventType.PaymentDeclined, UUID.randomUUID(), orderId, "insufficient_funds"))
 

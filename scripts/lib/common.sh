@@ -65,7 +65,7 @@ gh_api_json() {
 }
 
 # valid_slug_part VALUE: GitHub owner and repository names only (guards values placed in API paths).
-valid_slug_part() { printf '%s' "$1" | grep -Eq '^[A-Za-z0-9._-]+$'; }
+valid_slug_part() { grep -Eq '^[A-Za-z0-9._-]+$' <<<"$1"; }
 
 # remote_url OWNER NAME: remote used for `git remote add`; REPO_REMOTE_URL overrides it in tests.
 remote_url() { printf '%s\n' "${REPO_REMOTE_URL:-https://github.com/$1/$2.git}"; }

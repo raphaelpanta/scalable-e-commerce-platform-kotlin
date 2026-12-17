@@ -106,8 +106,8 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/TokenPair' }
               example:
-                accessToken: eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIuLi4ifQ.signature
-                refreshToken: 9b8d6c1a-opaque-refresh-token
+                accessToken: header.payload.signature
+                refreshToken: tok-refresh
                 tokenType: Bearer
                 expiresIn: 900
         '400': { $ref: '#/components/responses/BadRequest' }

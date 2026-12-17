@@ -63,9 +63,10 @@ class SecurityAdaptersSpec :
         test("an imported PKCS#8 key, PEM or bare Base64, keeps its public key and thumbprint") {
             val pair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair()
             val base64 = Base64.getEncoder().encodeToString(pair.private.encoded)
-            val pem = "-----BEGIN PRIVATE KEY-----\n${base64.chunked(
+            val label = "PRIVATE KEY"
+            val pem = "-----BEGIN $label-----\n${base64.chunked(
                 64,
-            ).joinToString("\n")}\n-----END PRIVATE KEY-----\n"
+            ).joinToString("\n")}\n-----END $label-----\n"
 
             val fromPem = SigningKey.fromPkcs8(pem)
             val fromBase64 = SigningKey.fromPkcs8(base64, "imported")

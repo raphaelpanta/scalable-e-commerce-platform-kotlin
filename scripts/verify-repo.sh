@@ -57,7 +57,7 @@ if [ -z "$REPO" ]; then
   [ -n "$login" ] || die "cannot determine the repository: pass --repo owner/name"
   REPO="$login/$DEFAULT_REPO_NAME"
 fi
-printf '%s' "$REPO" | grep -Eq '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$' || die "invalid --repo: $REPO"
+grep -Eq '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$' <<<"$REPO" || die "invalid --repo: $REPO"
 
 ANON_URL="${REPO_ANON_URL:-https://github.com/$REPO.git}"
 ANON_API="${ANON_API_BASE:-https://api.github.com}"
@@ -96,7 +96,7 @@ anon_git() { GIT_TERMINAL_PROMPT=0 git -c credential.helper= "$@"; }
 verify_publication() {
   local body rc
   body="$(curl -fsS --max-time 30 "$ANON_API/repos/$REPO" 2>&1)" && rc=0 || rc=$?
-  if [ "$rc" = 0 ] && printf '%s' "$body" | grep -Eq '"private"[[:space:]]*:[[:space:]]*false'; then
+  if [ "$rc" = 0 ] && grep -Eq '"private"[[:space:]]*:[[:space:]]*false' <<<"$body"; then
     check "public visibility (anonymous API)" 0
   else
     check "public visibility (anonymous API)" 1 "the unauthenticated API did not report a public repository; if it was created private run: gh repo edit $REPO --visibility public --accept-visibility-change-consequences"

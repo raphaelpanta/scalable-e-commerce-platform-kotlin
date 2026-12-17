@@ -12,7 +12,7 @@ step_of() { printf '%s\n' "$1" | grep -E "^(OK|CHANGE|SKIP|DRY-RUN|FAIL) +$2 " |
 steps_order() { printf '%s\n' "$1" | grep -E '^(OK|CHANGE|SKIP|DRY-RUN) +(env|secret|port|hooks|engine|ryuk) ' | awk '{ print $2 }' | tr '\n' ' ' | sed 's/ $//'; }
 # GNU first: GNU `stat -f` means --file-system and succeeds with the wrong output.
 file_mode() { stat -c '%a' "$1" 2>/dev/null || stat -f '%Lp' "$1"; }
-is_base64() { printf '%s' "$1" | grep -Eq '^[A-Za-z0-9+/]+=*$'; }
+is_base64() { grep -Eq '^[A-Za-z0-9+/]+=*$' <<<"$1"; }
 tmp_files_left() { # names of .env temporary files left in the compose directory (empty when none)
   local f out=""
   for f in "$P/platform/compose"/.env.tmp.*; do [ -e "$f" ] && out="$out $(basename "$f")"; done

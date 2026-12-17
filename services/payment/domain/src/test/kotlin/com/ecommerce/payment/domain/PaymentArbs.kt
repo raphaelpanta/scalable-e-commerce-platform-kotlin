@@ -14,7 +14,7 @@ import io.kotest.property.arbitrary.uuid
 import java.time.Instant
 
 const val BRL = "BRL"
-const val APPROVE_TOKEN = "tok_sim_approve_4242"
+const val APPROVE_CARD = "tok_sim_approve_4242"
 val NOW: Instant = Instant.parse("2026-10-02T10:15:01Z")
 
 /** One value of this generator, outside a property. */

@@ -60,9 +60,9 @@ class OrderContractConformanceIT(
         val paid = paidOrder["id"].toString()
         paidOrder["paymentExpiresAt"] shouldBe null
         contract.check(placeOrder(shopper, key = key), CREATED)
-        contract.check(placeOrder(shopper, DECLINED_TOKEN, key), UNPROCESSABLE)
-        contract.check(placeOrder(shopper, DECLINED_TOKEN), UNPROCESSABLE)
-        val pendingOrder = contract.check(placeOrder(shopper, UNREACHABLE_TOKEN), ACCEPTED)
+        contract.check(placeOrder(shopper, DECLINED_CARD, key), UNPROCESSABLE)
+        contract.check(placeOrder(shopper, DECLINED_CARD), UNPROCESSABLE)
+        val pendingOrder = contract.check(placeOrder(shopper, UNREACHABLE_CARD), ACCEPTED)
         val pending = pendingOrder["id"].toString()
         paymentDeadline(shopper, pendingOrder)
 
@@ -94,7 +94,7 @@ class OrderContractConformanceIT(
         val executor = Executors.newSingleThreadExecutor()
         try {
             val checkout =
-                executor.submit<Map<String, Any?>> { contract.check(placeOrder(shopper, SLOW_TOKEN, key), CONFLICT) }
+                executor.submit<Map<String, Any?>> { contract.check(placeOrder(shopper, SLOW_CARD, key), CONFLICT) }
             await().atMost(ORDER_WAIT).until {
                 column("SELECT count(*) FROM orders WHERE account_id = :a", "a" to shopper.accountId) == listOf(1L)
             }
@@ -106,7 +106,7 @@ class OrderContractConformanceIT(
             problem["type"].toString().endsWith("/problems/order-cancelled") shouldBe true
             problem["orderId"] shouldBe orderId.toString()
             problem["cancellationReason"] shouldBe "SHOPPER_REQUEST"
-            contract.check(placeOrder(shopper, SLOW_TOKEN, key), CONFLICT)["orderId"] shouldBe orderId.toString()
+            contract.check(placeOrder(shopper, SLOW_CARD, key), CONFLICT)["orderId"] shouldBe orderId.toString()
         } finally {
             executor.shutdownNow()
         }

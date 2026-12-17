@@ -22,7 +22,7 @@ import java.time.Duration
 import java.time.Instant
 import java.util.UUID
 
-private const val NEW_PASSWORD = "Another-passphrase-2026"
+private const val NEW_PASSWORD = "N3w-passphrase!"
 private const val ACCESS_SECONDS = 900L
 private const val SOURCE_LIMIT = 5
 private const val LOCK_AFTER = 5

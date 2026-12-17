@@ -31,7 +31,7 @@ class SimulatedPaymentProviderSpec :
             checkAll(PaymentArbs.plainToken, PaymentArbs.plainAmount) { method, amount ->
                 RULES.decide(method, amount) shouldBe RuleDecision(PaymentOutcome.APPROVED, null, null)
             }
-            RULES.decide(token(APPROVE_TOKEN), money(19_800)).outcome shouldBe PaymentOutcome.APPROVED
+            RULES.decide(token(APPROVE_CARD), money(19_800)).outcome shouldBe PaymentOutcome.APPROVED
         }
 
         test("the unreachable token leaves the first attempt pending whatever the amount (rule 1 wins)") {
@@ -72,9 +72,9 @@ class SimulatedPaymentProviderSpec :
             checkAll(endingIn(13), declineTokens) { amount, method ->
                 RULES.decide(method, amount).declineCategory shouldBe DeclineCategory.INSUFFICIENT_FUNDS
             }
-            RULES.decide(token(APPROVE_TOKEN), money(13)).outcome shouldBe PaymentOutcome.DECLINED
-            RULES.decide(token(APPROVE_TOKEN), money(4_913)).declineCategory shouldBe DeclineCategory.INSUFFICIENT_FUNDS
-            RULES.decide(token(APPROVE_TOKEN), money(131)).outcome shouldBe PaymentOutcome.APPROVED
+            RULES.decide(token(APPROVE_CARD), money(13)).outcome shouldBe PaymentOutcome.DECLINED
+            RULES.decide(token(APPROVE_CARD), money(4_913)).declineCategory shouldBe DeclineCategory.INSUFFICIENT_FUNDS
+            RULES.decide(token(APPROVE_CARD), money(131)).outcome shouldBe PaymentOutcome.APPROVED
         }
 
         test("amounts ending in 14 are declined card_expired, before the decline token rule") {
@@ -85,7 +85,7 @@ class SimulatedPaymentProviderSpec :
             checkAll(endingIn(14), declineTokens) { amount, method ->
                 RULES.decide(method, amount).declineCategory shouldBe DeclineCategory.CARD_EXPIRED
             }
-            RULES.decide(token(APPROVE_TOKEN), money(141)).outcome shouldBe PaymentOutcome.APPROVED
+            RULES.decide(token(APPROVE_CARD), money(141)).outcome shouldBe PaymentOutcome.APPROVED
         }
 
         test("tokens starting tok_sim_decline are declined card_rejected when no amount rule matched") {
@@ -127,18 +127,18 @@ class SimulatedPaymentProviderSpec :
         }
 
         test("a rule limited to the first attempts no longer applies to later ones") {
-            val match = RuleMatch(RuleField.TOKEN, RuleOperator.EQUALS, APPROVE_TOKEN)
+            val match = RuleMatch(RuleField.TOKEN, RuleOperator.EQUALS, APPROVE_CARD)
             val limited = SimulatorRule(1, "limited", "", match, PaymentOutcome.PENDING, maxAttemptNumber = 2)
-            listOf(1, 2).forEach { limited.appliesTo(token(APPROVE_TOKEN), money(1), it) shouldBe true }
-            limited.appliesTo(token(APPROVE_TOKEN), money(1), 3) shouldBe false
+            listOf(1, 2).forEach { limited.appliesTo(token(APPROVE_CARD), money(1), it) shouldBe true }
+            limited.appliesTo(token(APPROVE_CARD), money(1), 3) shouldBe false
             limited.appliesTo(token("tok_other"), money(1), 1) shouldBe false
             val unlimited = limited.copy(maxAttemptNumber = null)
-            unlimited.appliesTo(token(APPROVE_TOKEN), money(1), Int.MAX_VALUE) shouldBe true
+            unlimited.appliesTo(token(APPROVE_CARD), money(1), Int.MAX_VALUE) shouldBe true
             val document = SimulatorRules(1, PaymentOutcome.APPROVED, listOf(limited))
-            document.evaluate(token(APPROVE_TOKEN), money(1), 2).ruleId shouldBe "limited"
-            document.evaluate(token(APPROVE_TOKEN), money(1), 3) shouldBe
+            document.evaluate(token(APPROVE_CARD), money(1), 2).ruleId shouldBe "limited"
+            document.evaluate(token(APPROVE_CARD), money(1), 3) shouldBe
                 RuleDecision(PaymentOutcome.APPROVED, null, null)
-            document.evaluate(token(APPROVE_TOKEN), money(1)).ruleId shouldBe "limited"
+            document.evaluate(token(APPROVE_CARD), money(1)).ruleId shouldBe "limited"
         }
 
         test("rules are evaluated by their order, not their position in the list, and the first match wins") {
@@ -149,15 +149,15 @@ class SimulatedPaymentProviderSpec :
                     2,
                     "second",
                     "",
-                    RuleMatch(RuleField.TOKEN, RuleOperator.EQUALS, APPROVE_TOKEN),
+                    RuleMatch(RuleField.TOKEN, RuleOperator.EQUALS, APPROVE_CARD),
                     PaymentOutcome.DECLINED,
                     DeclineCategory.SUSPECTED_FRAUD,
                 )
             val document = SimulatorRules(1, PaymentOutcome.APPROVED, listOf(second, first))
-            document.evaluate(token(APPROVE_TOKEN), money(1)).ruleId shouldBe "first"
-            SimulatorRules(1, PaymentOutcome.APPROVED, listOf(second)).evaluate(token(APPROVE_TOKEN), money(1)) shouldBe
+            document.evaluate(token(APPROVE_CARD), money(1)).ruleId shouldBe "first"
+            SimulatorRules(1, PaymentOutcome.APPROVED, listOf(second)).evaluate(token(APPROVE_CARD), money(1)) shouldBe
                 RuleDecision(PaymentOutcome.DECLINED, DeclineCategory.SUSPECTED_FRAUD, "second")
-            SimulatorRules(1, PaymentOutcome.PENDING, emptyList()).evaluate(token(APPROVE_TOKEN), money(1)) shouldBe
+            SimulatorRules(1, PaymentOutcome.PENDING, emptyList()).evaluate(token(APPROVE_CARD), money(1)) shouldBe
                 RuleDecision(PaymentOutcome.PENDING, null, null)
         }
 
@@ -170,8 +170,8 @@ class SimulatedPaymentProviderSpec :
             RuleOperator.EQUALS.test("abc", "ab") shouldBe false
             RuleOperator.STARTS_WITH.test("abc", "bc") shouldBe false
             RuleOperator.ENDS_WITH.test("abc", "ab") shouldBe false
-            RuleField.AMOUNT_MINOR.of(token(APPROVE_TOKEN), money(4_913)) shouldBe "4913"
-            RuleField.TOKEN.of(token(APPROVE_TOKEN), money(4_913)) shouldBe APPROVE_TOKEN
+            RuleField.AMOUNT_MINOR.of(token(APPROVE_CARD), money(4_913)) shouldBe "4913"
+            RuleField.TOKEN.of(token(APPROVE_CARD), money(4_913)) shouldBe APPROVE_CARD
         }
 
         test("a decision becomes the provider's answer, with a reference unless the provider is unreachable") {

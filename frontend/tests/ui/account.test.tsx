@@ -626,14 +626,14 @@ describe('Reset password (FR-005, /reset-password)', () => {
     expect(identityServer.requests).toHaveLength(0);
 
     await user.clear(field);
-    await user.type(field, 'N3w-passphrase-2026!');
+    await user.type(field, 'N3w-passphrase!');
     await user.click(screen.getByRole('button', { name: 'Set new password' }));
     expect(
       await screen.findByText('Your password was changed. Sign in with the new password.'),
     ).toBeVisible();
     const sent = identityServer.requests.filter((r) => r.url.endsWith('/complete'));
     expect(sent).toHaveLength(1);
-    expect(sent[0]?.body).toEqual({ token: RESET_TOKEN, newPassword: 'N3w-passphrase-2026!' });
+    expect(sent[0]?.body).toEqual({ token: RESET_TOKEN, newPassword: 'N3w-passphrase!' });
     expect(within(screen.getByRole('main')).getByRole('link', { name: 'Sign in' })).toHaveAttribute(
       'href',
       '/sign-in',
@@ -668,7 +668,7 @@ describe('Reset password (FR-005, /reset-password)', () => {
     expect(field).toHaveAccessibleDescription(/is too common/);
 
     await user.clear(field);
-    await user.type(field, 'N3w-passphrase-2026!');
+    await user.type(field, 'N3w-passphrase!');
     await user.click(screen.getByRole('button', { name: 'Set new password' }));
     expect(
       await screen.findByText('Your password was changed. Sign in with the new password.'),
@@ -680,7 +680,7 @@ describe('Reset password (FR-005, /reset-password)', () => {
   it('shows one generic message for an invalid, used or expired link', async () => {
     const user = userEvent.setup();
     renderApp('/reset-password?token=tok-expired');
-    await user.type(await screen.findByLabelText('New password'), 'N3w-passphrase-2026!');
+    await user.type(await screen.findByLabelText('New password'), 'N3w-passphrase!');
     await user.click(screen.getByRole('button', { name: 'Set new password' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'This reset link is invalid or has expired.',

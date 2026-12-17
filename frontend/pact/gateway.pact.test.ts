@@ -46,6 +46,7 @@ const PRODUCT_PATH = '/products/0b4e6d1c-2a57-4c83-9f10-6d8a3e5b7c21';
 
 const PROBLEM = 'application/problem+json';
 const SEALED = '[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+';
+const BASIC_AUTHORIZATION = `Basic ${btoa('user:example')}`;
 const SESSION_VALUE = 'k1.AAAAAAAAAAAAAAAA_session-example';
 const CART_VALUE = 'k1.BBBBBBBBBBBBBBBB_cart-example';
 const CART_MAX_AGE = '2592000';
@@ -497,7 +498,7 @@ describe('storefront → gateway pact, cross-site protection and credentials (G9
       .given(STATE_SESSION)
       .uponReceiving('a request with the session cookie and its own Authorization header')
       .withRequest('GET', PROFILE, (request) => {
-        request.headers({ Cookie: sessionCookie, Authorization: 'Basic YW5hOnMzY3VyZQ==' });
+        request.headers({ Cookie: sessionCookie, Authorization: BASIC_AUTHORIZATION });
       })
       .willRespondWith(400, (response) => {
         response.headers({ 'Content-Type': PROBLEM }).jsonBody(problem('validation', 400, 'x'));
@@ -507,7 +508,7 @@ describe('storefront → gateway pact, cross-site protection and credentials (G9
           baseUrl: mockServer.url,
           fetch: withHeaders({
             Cookie: `session=${SESSION_VALUE}`,
-            Authorization: 'Basic YW5hOnMzY3VyZQ==',
+            Authorization: BASIC_AUTHORIZATION,
           }),
         })
           .GET(PROFILE)

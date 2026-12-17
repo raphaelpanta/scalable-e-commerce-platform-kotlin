@@ -27,7 +27,7 @@ readme_section_order() { # FILE: first required ## heading that is missing or ou
   rest="$headings"
   local IFS='|'
   for required in $README_SECTIONS; do
-    if ! printf '%s\n' "$rest" | grep -qxF "$required"; then
+    if ! grep -qxF "$required" <<<"$rest"; then
       printf 'section missing or out of order: %s\n' "$required"
       return 0
     fi

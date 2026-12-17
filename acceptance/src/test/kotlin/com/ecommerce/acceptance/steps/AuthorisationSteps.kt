@@ -13,6 +13,7 @@ import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldNotContain
+import java.util.Base64
 
 /**
  * The authorisation sweep (SC-010, T114): capabilities named in the feature files are mapped to contract
@@ -77,13 +78,18 @@ class AuthorisationSteps(
 
     @Given("a caller presenting a forged session")
     fun aForgedSession() {
-        forgedBearer = "eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJmb3JnZWQiLCJyb2xlcyI6WyJvcGVyYXRvciJdfQ.${ApiClient.newKey()}"
+        val header = base64Url("""{"alg":"EdDSA"}""")
+        val claims = base64Url("""{"sub":"forged","roles":["operator"]}""")
+        forgedBearer = "$header.$claims.${ApiClient.newKey()}"
     }
 
     @When("the caller browses the catalogue")
     fun browsesWithTheForgedSession() {
         world.api.get(Paths.PRODUCTS, forgedBearer)
     }
+
+    private fun base64Url(json: String): String =
+        Base64.getUrlEncoder().withoutPadding().encodeToString(json.toByteArray())
 
     /** Sends the operation with its own correlation id, so that the attempt can be found in the central log. */
     private fun attempt(

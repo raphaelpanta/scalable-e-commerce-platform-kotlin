@@ -10,7 +10,7 @@ import java.time.Duration
 import java.util.UUID
 
 private const val NO_CONTENT = 204
-private const val NEW_PASSWORD = "Another-passphrase-2026"
+private const val NEW_PASSWORD = "N3w-passphrase!"
 private const val SOURCE_LIMIT = 5
 private const val LONG_NAME = 101
 private val QUERY_TIMEOUT: Duration = Duration.ofSeconds(10)

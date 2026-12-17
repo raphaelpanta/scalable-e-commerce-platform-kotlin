@@ -9,7 +9,7 @@ import au.com.dius.pact.core.model.V4Interaction
 import au.com.dius.pact.core.model.V4Pact
 import au.com.dius.pact.core.model.annotations.Pact
 import com.ecommerce.payment.infrastructure.PactFixtures.ADA
-import com.ecommerce.payment.infrastructure.PactFixtures.APPROVE_TOKEN
+import com.ecommerce.payment.infrastructure.PactFixtures.APPROVE_CARD
 import com.ecommerce.payment.infrastructure.PactFixtures.ATTEMPT_APPROVED
 import com.ecommerce.payment.infrastructure.PactFixtures.CORRELATION_ID
 import com.ecommerce.payment.infrastructure.PactFixtures.KEY_1
@@ -65,7 +65,7 @@ class OrderConsumerPactTest {
                 payload.stringValue("orderId", ORDER_1)
                 payload.stringValue("accountId", ADA)
                 money(payload, "total", TOTAL_1)
-                payload.stringValue("paymentMethodRef", APPROVE_TOKEN)
+                payload.stringValue("paymentMethodRef", APPROVE_CARD)
                 payload.stringValue("idempotencyKey", KEY_1)
             },
         )

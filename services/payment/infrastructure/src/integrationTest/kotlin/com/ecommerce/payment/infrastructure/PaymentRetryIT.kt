@@ -74,7 +74,7 @@ class PaymentRetryIT : PaymentIntegrationTest() {
 
     @Test
     fun `a pending tok_sim_unreachable charge is approved by its retry, published as PaymentApproved`() {
-        val charge = Charge(token = UNREACHABLE_TOKEN)
+        val charge = Charge(token = UNREACHABLE_CARD)
         val first = pendingSinceLongAgo(charge)
 
         awaitAttempts(charge, "voided", "approved")
@@ -116,7 +116,7 @@ class PaymentRetryIT : PaymentIntegrationTest() {
 
     @Test
     fun `a retry approved for an order cancelled meanwhile is refunded with RefundRecorded for the shopper`() {
-        val charge = Charge(token = UNREACHABLE_TOKEN)
+        val charge = Charge(token = UNREACHABLE_CARD)
         column(
             "INSERT INTO cancelled_orders (order_id, account_id, email, phone, preferred_channels, recorded_at) " +
                 "VALUES (:id, :owner, 'ada@example.test', NULL, ARRAY['email'], now()) RETURNING order_id",

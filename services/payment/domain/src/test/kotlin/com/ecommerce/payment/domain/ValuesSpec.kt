@@ -53,7 +53,7 @@ class ValuesSpec :
                 PaymentError.Invalid("paymentMethodRef", "must be 1 to 128 characters").left()
             PaymentMethodRef.of("a".repeat(TOO_LONG_TOKEN)).isLeft() shouldBe true
             PaymentMethodRef.of("a".repeat(PaymentMethodRef.MAX_LENGTH)).isRight() shouldBe true
-            token(APPROVE_TOKEN).toString() shouldNotContain APPROVE_TOKEN
+            token(APPROVE_CARD).toString() shouldNotContain APPROVE_CARD
         }
 
         test("a provider reference has 1..64 characters without spaces") {

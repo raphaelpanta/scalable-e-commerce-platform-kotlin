@@ -43,9 +43,9 @@ object StorefrontCart {
     const val BEANS_PRICE = 2_450L
     const val BEANS_QUANTITY = 2
     const val AVAILABLE = 5
-    const val APPROVE_TOKEN = "tok_sim_approve_4242"
+    const val APPROVE_CARD = "tok_sim_approve_4242"
     const val DECLINE_TOKEN_PREFIX = "tok_sim_decline"
-    const val UNREACHABLE_TOKEN = "tok_sim_unreachable"
+    const val UNREACHABLE_CARD = "tok_sim_unreachable"
 }
 
 /**
@@ -196,13 +196,13 @@ class StorefrontStubs(
     }
 
     /**
-     * `POST /internal/charges`: approved for [StorefrontCart.APPROVE_TOKEN], declined `card_rejected` for every token
-     * starting [StorefrontCart.DECLINE_TOKEN_PREFIX], and no answer (503) for [StorefrontCart.UNREACHABLE_TOKEN], so
+     * `POST /internal/charges`: approved for [StorefrontCart.APPROVE_CARD], declined `card_rejected` for every token
+     * starting [StorefrontCart.DECLINE_TOKEN_PREFIX], and no answer (503) for [StorefrontCart.UNREACHABLE_CARD], so
      * the payment stays pending without an attempt; each answer takes [delayMillis].
      */
     fun charges(delayMillis: Int = 0) {
         wiremock.stubFor(
-            charge(equalTo(StorefrontCart.APPROVE_TOKEN)).willReturn(
+            charge(equalTo(StorefrontCart.APPROVE_CARD)).willReturn(
                 attempt(""""outcome":"approved","providerReference":"sim_ch_000123"""", delayMillis),
             ),
         )
@@ -215,7 +215,7 @@ class StorefrontStubs(
             ),
         )
         wiremock.stubFor(
-            charge(equalTo(StorefrontCart.UNREACHABLE_TOKEN))
+            charge(equalTo(StorefrontCart.UNREACHABLE_CARD))
                 .willReturn(aResponse().withStatus(UNAVAILABLE).withFixedDelay(delayMillis)),
         )
     }

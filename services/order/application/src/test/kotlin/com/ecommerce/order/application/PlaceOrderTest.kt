@@ -39,7 +39,7 @@ import java.util.UUID
 
 private val ATTEMPT = CHECKOUT_ATTEMPT
 private val KEY = CHECKOUT_KEY
-private const val TOKEN = CARD_TOKEN
+private const val TOKEN = CARD_REFERENCE
 
 private typealias World = CheckoutWorld
 

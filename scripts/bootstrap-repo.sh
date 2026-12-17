@@ -44,7 +44,7 @@ while [ "$#" -gt 0 ]; do
     --name) [ "$#" -ge 2 ] || die "--name needs a value"; NAME="$2"; shift ;;
     --require-check)
       [ "$#" -ge 2 ] || die "--require-check needs a value"
-      printf '%s' "$2" | grep -Eq '^[A-Za-z0-9._/ -]+$' || die "invalid status check name: $2"
+      grep -Eq '^[A-Za-z0-9._/ -]+$' <<<"$2" || die "invalid status check name: $2"
       REQUIRE_CHECKS="${REQUIRE_CHECKS}${REQUIRE_CHECKS:+
 }$2"
       shift ;;

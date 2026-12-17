@@ -21,12 +21,12 @@ private const val CONFLICT = 409
 private const val INTERNAL_TOKEN_HEADER = "X-Internal-Token"
 private const val PROBLEM_JSON = "application/problem+json"
 
-const val APPROVED_TOKEN = "tok_sim_approve_4242"
-const val DECLINED_TOKEN = "tok_sim_decline_0001"
-const val UNREACHABLE_TOKEN = "tok_sim_unreachable"
+const val APPROVED_CARD = "tok_sim_approve_4242"
+const val DECLINED_CARD = "tok_sim_decline_0001"
+const val UNREACHABLE_CARD = "tok_sim_unreachable"
 
 /** A card whose (approved) charge takes [SLOW_CHARGE_MILLIS] to answer, so a test can act while it is in flight. */
-const val SLOW_TOKEN = "tok_sim_slow_approve"
+const val SLOW_CARD = "tok_sim_slow_approve"
 const val SLOW_CHARGE_MILLIS = 2_000
 private const val UNAVAILABLE = 503
 
@@ -188,13 +188,13 @@ class Stubs(
     }
 
     fun charges() {
-        charge(SLOW_TOKEN, """"outcome":"approved","providerReference":"sim_ch_3"""", SLOW_CHARGE_MILLIS)
-        charge(APPROVED_TOKEN, """"outcome":"approved","providerReference":"sim_ch_1"""")
+        charge(SLOW_CARD, """"outcome":"approved","providerReference":"sim_ch_3"""", SLOW_CHARGE_MILLIS)
+        charge(APPROVED_CARD, """"outcome":"approved","providerReference":"sim_ch_1"""")
         charge(
-            DECLINED_TOKEN,
+            DECLINED_CARD,
             """"outcome":"declined","declineCategory":"card_rejected","providerReference":"sim_ch_2"""",
         )
-        charge(UNREACHABLE_TOKEN, """"outcome":"pending"""")
+        charge(UNREACHABLE_CARD, """"outcome":"pending"""")
     }
 
     /** How many times [action] was called for the reservation of [shopper]. */

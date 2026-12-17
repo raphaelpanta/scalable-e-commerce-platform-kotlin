@@ -14,8 +14,10 @@ import { orderServer } from '../msw/order.ts';
 
 const shopper = { kind: 'signedIn', roles: ['shopper'] } as const;
 
+const APPROVING_CARD = 'tok_sim_approve_4242';
+
 /** A draft ready for the review step, as a shopper who went through the steps would have it. */
-function reviewDraft(paymentMethodId: CheckoutDraft['paymentMethodId'] = 'tok_sim_approve_4242') {
+function reviewDraft(paymentMethodId: CheckoutDraft['paymentMethodId'] = APPROVING_CARD) {
   saveDraft(window.sessionStorage, {
     step: 'review',
     addressId: homeAddress.id,
@@ -96,7 +98,7 @@ describe('Checkout steps (FR-006)', () => {
     expect(placed?.body).toEqual({
       addressId: workAddress.id,
       cartRevision: revision,
-      paymentMethod: { type: 'card', token: 'tok_sim_approve_4242' },
+      paymentMethod: { type: 'card', token: APPROVING_CARD },
     });
 
     expect(

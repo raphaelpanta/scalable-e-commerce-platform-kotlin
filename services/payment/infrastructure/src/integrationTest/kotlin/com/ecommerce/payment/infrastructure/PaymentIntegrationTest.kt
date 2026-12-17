@@ -40,8 +40,9 @@ const val PAYMENTS = "/api/v1/payments"
 const val AUTHORIZATION = "Authorization"
 const val IDEMPOTENCY_KEY = "Idempotency-Key"
 const val CORRELATION_HEADER = "X-Correlation-Id"
-const val APPROVE_TOKEN = "tok_sim_approve_4242"
-const val UNREACHABLE_TOKEN = "tok_sim_unreachable"
+const val APPROVE_CARD = "tok_sim_approve_4242"
+const val DECLINED_CARD = "tok_sim_decline_0001"
+const val UNREACHABLE_CARD = "tok_sim_unreachable"
 const val UNREACHABLE_FOREVER_TOKEN = "tok_sim_unreachable_forever"
 const val SHOPPER = "shopper"
 const val OPERATOR = "operator"
@@ -54,7 +55,7 @@ data class Charge(
     val orderId: UUID = UUID.randomUUID(),
     val owner: UUID = UUID.randomUUID(),
     val amountMinor: Long = 19_800,
-    val token: String = APPROVE_TOKEN,
+    val token: String = APPROVE_CARD,
     val key: UUID = UUID.randomUUID(),
 ) {
     fun body(): Map<String, Any> =

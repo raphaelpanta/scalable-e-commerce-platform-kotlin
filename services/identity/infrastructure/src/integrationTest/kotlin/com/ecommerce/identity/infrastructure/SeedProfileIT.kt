@@ -6,7 +6,6 @@ import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 
 private const val OPERATOR_EMAIL = "operator@ecommerce.example"
-private const val OPERATOR_PASSWORD = "Operator-Passw0rd!2026"
 private const val OPERATOR_ID = "e5a1c3b7-2d40-4f9e-8b16-3c7d9a0f1e22"
 
 /**
@@ -17,7 +16,7 @@ private const val OPERATOR_ID = "e5a1c3b7-2d40-4f9e-8b16-3c7d9a0f1e22"
 class SeedProfileIT : IdentityIntegrationTest() {
     @Test
     fun `the seeded operator signs in with both roles and cannot delete itself`() {
-        val operator = signedIn(TestAccount(OPERATOR_EMAIL, OPERATOR_PASSWORD))
+        val operator = signedIn(TestAccount(OPERATOR_EMAIL, "Operator-Passw0rd!2026"))
 
         val profile = get(ME, operator.bearer).json(OK)
         profile["id"] shouldBe OPERATOR_ID

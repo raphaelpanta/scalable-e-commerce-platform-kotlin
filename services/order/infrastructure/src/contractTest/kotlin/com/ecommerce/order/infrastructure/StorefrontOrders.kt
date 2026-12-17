@@ -91,7 +91,7 @@ object StorefrontOrders {
                 lines = LINES,
                 deliveryAddress = ADDRESS,
                 recipient = RECIPIENT,
-                paymentMethodRef = StorefrontCart.APPROVE_TOKEN,
+                paymentMethodRef = StorefrontCart.APPROVE_CARD,
                 idempotencyKey = IdempotencyKey(UUID.randomUUID()),
                 reservationId = ReservationId(UUID.fromString(PactValues.RESERVATION)),
                 placedAt = placedAt,

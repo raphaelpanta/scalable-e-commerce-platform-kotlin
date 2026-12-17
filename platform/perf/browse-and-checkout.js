@@ -44,6 +44,7 @@ const SEED_CATEGORIES = [
 const ADJECTIVES = ['Compact', 'Premium', 'Classic', 'Rugged', 'Lightweight', 'Ergonomic', 'Portable', 'Vintage', 'Modular', 'Insulated'];
 const NOUNS = ['Kettle', 'Backpack', 'Lantern', 'Sneaker', 'Grinder', 'Thermos', 'Jacket', 'Tent', 'Mug', 'Stove', 'Poles', 'Bottle'];
 
+const APPROVING_CARD = 'tok_sim_approve_4242';
 const CHECKOUT_ADDRESS = {
   label: 'Perf',
   recipientName: 'Perf Shopper',
@@ -314,7 +315,7 @@ function placeOrder() {
   const order = gateway(
     'POST',
     '/api/v1/orders',
-    { addressId: shopper.addressId, cartRevision: revision, paymentMethod: { type: 'card', token: 'tok_sim_approve_4242' } },
+    { addressId: shopper.addressId, cartRevision: revision, paymentMethod: { type: 'card', token: APPROVING_CARD } },
     Object.assign({ 'Idempotency-Key': uuid(), 'X-Correlation-Id': uuid() }, auth),
     'order_place',
     EXPECT_ORDER,

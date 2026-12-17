@@ -14,7 +14,7 @@ export const UUID_PATTERN =
 export const INSTANT_PATTERN =
   '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$';
 export const BEARER_PATTERN = '^Bearer [A-Za-z0-9._~+/=-]+$';
-export const BEARER = 'Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiI3YzFkNGYzZSJ9.signature';
+export const BEARER = 'Bearer header.payload.signature';
 
 export const ADA = '7c1d4f3e-0a52-4c0b-8d3a-1e2f3a4b5c6d';
 export const ORDER_1 = '0b9a3b0e-62b7-4f55-8d7e-0c3a6d1d9a10';

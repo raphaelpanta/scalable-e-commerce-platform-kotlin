@@ -104,7 +104,7 @@ open class OrderIntegrationTest {
     /** `POST /api/v1/orders` for [shopper]. */
     protected fun placeOrder(
         shopper: Shopper,
-        token: String = APPROVED_TOKEN,
+        token: String = APPROVED_CARD,
         key: UUID = UUID.randomUUID(),
         revision: String = shopper.revision,
     ): WebTestClient.ResponseSpec =

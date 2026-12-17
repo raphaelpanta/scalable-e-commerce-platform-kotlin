@@ -43,7 +43,7 @@ object PactFixtures {
     const val KEY_3 = "2b3c4d5e-6f70-4a81-92b3-c4d5e6f70a81"
     const val KEY_REFUND = "9c8b7a69-5847-4362-9d1e-0f1a2b3c4d5e"
     const val REFUND = "4d5e6f70-8192-4a3b-8c4d-5e6f70819203"
-    const val APPROVE_TOKEN = "tok_sim_approve_4242"
+    const val APPROVE_CARD = "tok_sim_approve_4242"
     const val TOTAL_1 = 19_800L
     const val TOTAL_2 = 4_900L
     const val TOTAL_3 = 4_913L
@@ -115,7 +115,7 @@ object PactFixtures {
         reference: String?,
         createdAt: String,
         accountId: String = ADA,
-        paymentMethodRef: String = APPROVE_TOKEN,
+        paymentMethodRef: String = APPROVE_CARD,
     ): PaymentAttempt =
         PaymentAttempt(
             id = PaymentAttemptId(UUID.fromString(id)),

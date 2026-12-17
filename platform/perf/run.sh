@@ -83,18 +83,18 @@ if [[ -n "${K6_NETWORK:-}" ]]; then
   NETWORK=(--network "$K6_NETWORK")
   CONTAINER_GATEWAY_URL="${K6_GATEWAY_URL:-http://gateway:8080}"
   CONTAINER_MAILPIT_URL="${K6_MAILPIT_URL:-http://mailpit:8025}"
-  if "$ENGINE" --version 2>/dev/null | grep -qi podman; then
+  if grep -qi podman <<<"$("$ENGINE" --version 2>/dev/null)"; then
     MOUNT_OPTIONS=":z"
   fi
 elif [[ "$(uname -s)" == "Linux" ]]; then
   NETWORK=(--network host)
-  if "$ENGINE" --version 2>/dev/null | grep -qi podman; then
+  if grep -qi podman <<<"$("$ENGINE" --version 2>/dev/null)"; then
     MOUNT_OPTIONS=":z"
   fi
 else
   if [[ -n "${K6_HOST:-}" ]]; then
     HOST_ALIAS="$K6_HOST"
-  elif "$ENGINE" --version 2>/dev/null | grep -qi podman; then
+  elif grep -qi podman <<<"$("$ENGINE" --version 2>/dev/null)"; then
     HOST_ALIAS="host.containers.internal"
   else
     HOST_ALIAS="host.docker.internal"

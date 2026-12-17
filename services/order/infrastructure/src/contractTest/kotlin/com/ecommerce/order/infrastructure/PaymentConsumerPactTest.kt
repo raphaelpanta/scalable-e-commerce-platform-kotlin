@@ -51,8 +51,8 @@ import java.util.UUID
 
 private const val CHARGES = "/internal/charges"
 private const val IDEMPOTENCY_KEY = "Idempotency-Key"
-private const val APPROVED_TOKEN = "tok_sim_approve_4242"
-private const val UNREACHABLE_TOKEN = "tok_sim_unreachable"
+private const val APPROVED_CARD = "tok_sim_approve_4242"
+private const val UNREACHABLE_CARD = "tok_sim_unreachable"
 private const val TOTAL_1 = 19_800L
 private const val TOTAL_2 = 4_900L
 private const val TOTAL_3 = 4_913L
@@ -145,7 +145,7 @@ class PaymentConsumerPactTest {
             .charging(
                 "a request to charge an order with an approved payment method",
                 KEY_1,
-                charge(ORDER_1, TOTAL_1, APPROVED_TOKEN),
+                charge(ORDER_1, TOTAL_1, APPROVED_CARD),
             ).jsonAnswer(PactValues.CREATED, json { approvedAttempt(it, exact = false) })
             .toPact(V4Pact::class.java)
 
@@ -156,7 +156,7 @@ class PaymentConsumerPactTest {
             .charging(
                 "a request to charge an order that the provider declines",
                 KEY_3,
-                charge(ORDER_3, TOTAL_3, APPROVED_TOKEN),
+                charge(ORDER_3, TOTAL_3, APPROVED_CARD),
             ).jsonAnswer(
                 PactValues.CREATED,
                 json { body ->
@@ -177,7 +177,7 @@ class PaymentConsumerPactTest {
             .charging(
                 "a request to charge an order while the provider is unreachable",
                 KEY_2,
-                charge(ORDER_2, TOTAL_2, UNREACHABLE_TOKEN),
+                charge(ORDER_2, TOTAL_2, UNREACHABLE_CARD),
             ).jsonAnswer(
                 PactValues.CREATED,
                 json { body ->
@@ -201,7 +201,7 @@ class PaymentConsumerPactTest {
                     "idempotencyKey" to KEY_1,
                     "amountMinor" to TOTAL_1,
                     "currency" to "BRL",
-                    "paymentMethodRef" to APPROVED_TOKEN,
+                    "paymentMethodRef" to APPROVED_CARD,
                     "outcome" to "approved",
                     "providerReference" to "sim_ch_000123",
                     "createdAt" to "2026-10-02T10:15:01Z",
@@ -209,7 +209,7 @@ class PaymentConsumerPactTest {
             ).charging(
                 "a request to charge an order again with the same idempotency key",
                 KEY_1,
-                charge(ORDER_1, TOTAL_1, APPROVED_TOKEN),
+                charge(ORDER_1, TOTAL_1, APPROVED_CARD),
             ).jsonAnswer(PactValues.OK, json { approvedAttempt(it, exact = true) })
             .toPact(V4Pact::class.java)
 
@@ -294,28 +294,28 @@ class PaymentConsumerPactTest {
     @Test
     @PactTestFor(pactMethod = "chargeApproved")
     fun `an approved charge approves the payment`(mockServer: MockServer) {
-        charge(mockServer, ORDER_1, TOTAL_1, APPROVED_TOKEN, KEY_1) shouldBe
+        charge(mockServer, ORDER_1, TOTAL_1, APPROVED_CARD, KEY_1) shouldBe
             PaymentOutcome.Approved(attempt(ATTEMPT_APPROVED))
     }
 
     @Test
     @PactTestFor(pactMethod = "chargeDeclined")
     fun `a declined charge carries the decline category`(mockServer: MockServer) {
-        charge(mockServer, ORDER_3, TOTAL_3, APPROVED_TOKEN, KEY_3) shouldBe
+        charge(mockServer, ORDER_3, TOTAL_3, APPROVED_CARD, KEY_3) shouldBe
             PaymentOutcome.Declined(attempt(ATTEMPT_DECLINED), DeclineCategory.INSUFFICIENT_FUNDS)
     }
 
     @Test
     @PactTestFor(pactMethod = "chargePending")
     fun `an unreachable provider leaves the payment pending`(mockServer: MockServer) {
-        charge(mockServer, ORDER_2, TOTAL_2, UNREACHABLE_TOKEN, KEY_2) shouldBe
+        charge(mockServer, ORDER_2, TOTAL_2, UNREACHABLE_CARD, KEY_2) shouldBe
             PaymentOutcome.Pending(attempt(ATTEMPT_PENDING))
     }
 
     @Test
     @PactTestFor(pactMethod = "chargeReplayed")
     fun `a replayed charge returns the same attempt`(mockServer: MockServer) {
-        charge(mockServer, ORDER_1, TOTAL_1, APPROVED_TOKEN, KEY_1) shouldBe
+        charge(mockServer, ORDER_1, TOTAL_1, APPROVED_CARD, KEY_1) shouldBe
             PaymentOutcome.Approved(attempt(ATTEMPT_APPROVED))
     }
 

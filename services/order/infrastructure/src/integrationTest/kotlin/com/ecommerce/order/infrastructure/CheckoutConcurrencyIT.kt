@@ -62,7 +62,7 @@ class CheckoutConcurrencyIT : OrderIntegrationTest() {
     fun `a declined payment answers 422 payment-declined, releases the stock and keeps the cart`() {
         val shopper = stubs.checkoutOf(Shopper())
 
-        val problem = placeOrder(shopper, DECLINED_TOKEN).expectOrderProblem(UNPROCESSABLE_STATUS, DECLINED)
+        val problem = placeOrder(shopper, DECLINED_CARD).expectOrderProblem(UNPROCESSABLE_STATUS, DECLINED)
 
         problem["type"] shouldBe "https://ecommerce.example/problems/payment-declined"
         problem["declineReason"] shouldBe "card_rejected"
@@ -87,7 +87,7 @@ class CheckoutConcurrencyIT : OrderIntegrationTest() {
 
         val order =
             body(
-                placeOrder(shopper, UNREACHABLE_TOKEN)
+                placeOrder(shopper, UNREACHABLE_CARD)
                     .expectStatus()
                     .isAccepted
                     .expectHeader()
@@ -164,7 +164,7 @@ class CheckoutConcurrencyIT : OrderIntegrationTest() {
         val reused =
             placeOrder(
                 shopper,
-                DECLINED_TOKEN,
+                DECLINED_CARD,
                 key,
             ).expectOrderProblem(UNPROCESSABLE_STATUS, "idempotency-key-reuse")
         reused["type"] shouldBe "https://ecommerce.example/problems/idempotency-key-reuse"
@@ -176,8 +176,8 @@ class CheckoutConcurrencyIT : OrderIntegrationTest() {
     fun `a replayed decline answers the same 422`() {
         val shopper = stubs.checkoutOf(Shopper())
         val key = UUID.randomUUID()
-        val first = placeOrder(shopper, DECLINED_TOKEN, key).expectOrderProblem(UNPROCESSABLE_STATUS, DECLINED)
-        val second = placeOrder(shopper, DECLINED_TOKEN, key).expectOrderProblem(UNPROCESSABLE_STATUS, DECLINED)
+        val first = placeOrder(shopper, DECLINED_CARD, key).expectOrderProblem(UNPROCESSABLE_STATUS, DECLINED)
+        val second = placeOrder(shopper, DECLINED_CARD, key).expectOrderProblem(UNPROCESSABLE_STATUS, DECLINED)
         second["orderId"] shouldBe first["orderId"]
         second["declineReason"] shouldBe "card_rejected"
         stubs.chargeCalls(shopper) shouldBe 1

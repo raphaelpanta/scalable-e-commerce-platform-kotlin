@@ -50,7 +50,7 @@ class InternalPaymentApiIT : PaymentIntegrationTest() {
         listOf(
             Charge(amountMinor = DECLINED_AMOUNT) to "insufficient_funds",
             Charge(amountMinor = EXPIRED_AMOUNT) to "card_expired",
-            Charge(token = "tok_sim_decline_0001") to "card_rejected",
+            Charge(token = DECLINED_CARD) to "card_rejected",
         ).forEach { (charge, category) ->
             val attempt = charged(charge)
             attempt["outcome"] shouldBe "declined"
@@ -66,7 +66,7 @@ class InternalPaymentApiIT : PaymentIntegrationTest() {
 
     @Test
     fun `an unreachable provider is a 201 pending without reference and publishes PaymentPending`() {
-        val attempt = charged(Charge(token = UNREACHABLE_TOKEN, amountMinor = DECLINED_AMOUNT))
+        val attempt = charged(Charge(token = UNREACHABLE_CARD, amountMinor = DECLINED_AMOUNT))
 
         attempt["outcome"] shouldBe "pending"
         attempt.containsKey("providerReference") shouldBe false

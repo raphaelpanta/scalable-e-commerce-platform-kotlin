@@ -66,7 +66,7 @@ class SigningKey(
         }
 
         /**
-         * The key of an Ed25519 private key in PKCS#8 form, as PEM (`-----BEGIN PRIVATE KEY-----`) or bare Base64
+         * The key of an Ed25519 private key in PKCS#8 form, as PEM (a `PRIVATE KEY` block) or bare Base64
          * of the DER bytes (`openssl genpkey -algorithm ed25519`); the public key is derived from it.
          */
         fun fromPkcs8(

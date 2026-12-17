@@ -46,7 +46,7 @@ const GENERIC_MESSAGE = 'If the address can be registered, a verification messag
 // url-safe characters identity accepts as an opaque token.
 const VALID_TOKEN = 'tok-valid-000000000000000000000000000000000';
 const EXPIRED_TOKEN = 'tok-expired-0000000000000000000000000000000';
-const REFRESH_TOKEN = '9b8d6c1a-opaque-refresh-token-0000000000000';
+const REFRESH_TOKEN = 'tok-refresh-0000000000000000000000000000000';
 const RESET_TOKEN = 'tok-reset-000000000000000000000000000000000';
 const UNKNOWN_TOKEN = 'tok-unknown-0000000000000000000000000000000';
 
@@ -67,7 +67,7 @@ function parsedPassword(raw: string): Password {
 }
 
 const tokenPair = {
-  accessToken: like('eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIuLi4ifQ.signature'),
+  accessToken: like('header.payload.signature'),
   refreshToken: like(REFRESH_TOKEN),
   tokenType: 'Bearer',
   expiresIn: integer(900),
@@ -874,14 +874,14 @@ describe('storefront → identity pact (I1–I18)', () => {
         .given('a pending password reset token tok-reset exists')
         .uponReceiving('a password reset completion with the token tok-reset')
         .withRequest('POST', `${PASSWORD_RESETS}/complete`, (request) => {
-          request.jsonBody({ token: RESET_TOKEN, newPassword: 'N3w-passphrase-2026!' });
+          request.jsonBody({ token: RESET_TOKEN, newPassword: 'N3w-passphrase!' });
         })
         .willRespondWith(204)
         .executeTest(async (mockServer) => {
           await expect(
             anonymous(mockServer.url).completePasswordReset(
               RESET_TOKEN,
-              parsedPassword('N3w-passphrase-2026!'),
+              parsedPassword('N3w-passphrase!'),
             ),
           ).resolves.toBeUndefined();
         });
@@ -893,7 +893,7 @@ describe('storefront → identity pact (I1–I18)', () => {
         .given('a pending password reset token tok-reset exists')
         .uponReceiving('a password reset completion with an unknown token')
         .withRequest('POST', `${PASSWORD_RESETS}/complete`, (request) => {
-          request.jsonBody({ token: UNKNOWN_TOKEN, newPassword: 'N3w-passphrase-2026!' });
+          request.jsonBody({ token: UNKNOWN_TOKEN, newPassword: 'N3w-passphrase!' });
         })
         .willRespondWith(422, (response) => {
           response
@@ -906,7 +906,7 @@ describe('storefront → identity pact (I1–I18)', () => {
           await expect(
             anonymous(mockServer.url).completePasswordReset(
               UNKNOWN_TOKEN,
-              parsedPassword('N3w-passphrase-2026!'),
+              parsedPassword('N3w-passphrase!'),
             ),
           ).rejects.toBeInstanceOf(ProblemError);
         });

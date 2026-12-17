@@ -50,7 +50,7 @@ class CheckoutClaimIT : OrderIntegrationTest() {
     fun `an abandoned claim that created an order is resumed by the same request, refused to another one`() {
         val shopper = stubs.checkoutOf(Shopper())
         val key = UUID.randomUUID()
-        val orderId = body(placeOrder(shopper, UNREACHABLE_TOKEN, key).expectStatus().isAccepted)["id"].toString()
+        val orderId = body(placeOrder(shopper, UNREACHABLE_CARD, key).expectStatus().isAccepted)["id"].toString()
         // What a request that crashed after storing its order leaves behind, two minutes and more ago.
         column(
             "UPDATE idempotency_records SET response_status = NULL, response_body = NULL, created_at = :at " +
@@ -59,11 +59,11 @@ class CheckoutClaimIT : OrderIntegrationTest() {
             "a" to shopper.accountId,
         ) shouldBe listOf(UUID.fromString(orderId))
 
-        placeOrder(shopper, DECLINED_TOKEN, key).expectOrderProblem(
+        placeOrder(shopper, DECLINED_CARD, key).expectOrderProblem(
             HttpStatus.valueOf(UNPROCESSABLE),
             "idempotency-key-reuse",
         )
-        val resumed = body(placeOrder(shopper, UNREACHABLE_TOKEN, key).expectStatus().isAccepted)
+        val resumed = body(placeOrder(shopper, UNREACHABLE_CARD, key).expectStatus().isAccepted)
 
         resumed["id"] shouldBe orderId
         orderCount(shopper) shouldBe listOf(1L)
@@ -80,7 +80,7 @@ class CheckoutClaimIT : OrderIntegrationTest() {
         val key = UUID.randomUUID()
         val executor = Executors.newSingleThreadExecutor()
         try {
-            val checkout = executor.submit<Map<String, Any?>> { cancelled(placeOrder(shopper, SLOW_TOKEN, key)) }
+            val checkout = executor.submit<Map<String, Any?>> { cancelled(placeOrder(shopper, SLOW_CARD, key)) }
             await().atMost(WAIT).until { orderCount(shopper) == listOf(1L) }
             val orderId = column("SELECT id FROM orders WHERE account_id = :a", "a" to shopper.accountId).single()
 
@@ -96,7 +96,7 @@ class CheckoutClaimIT : OrderIntegrationTest() {
             problem["orderId"] shouldBe orderId.toString()
             problem["cancellationReason"] shouldBe "SHOPPER_REQUEST"
             problem["declineReason"] shouldBe null
-            cancelled(placeOrder(shopper, SLOW_TOKEN, key))["orderId"] shouldBe orderId.toString()
+            cancelled(placeOrder(shopper, SLOW_CARD, key))["orderId"] shouldBe orderId.toString()
             val order = body(getOrder(orderId.toString(), shopper.accountId))
             order["orderStatus"] shouldBe "cancelled"
             order["paymentStatus"] shouldBe "failed"

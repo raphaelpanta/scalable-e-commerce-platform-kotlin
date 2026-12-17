@@ -63,9 +63,10 @@ under `/simulator/rules` (operator only).
 ```bash
 export GW=http://localhost:8080          # http://localhost:$GATEWAY_PORT when you changed the port
 export CID=$(uuidgen)   # reuse the same X-Correlation-Id to trace a whole journey
-export OPERATOR_EMAIL=operator@ecommerce.example OPERATOR_PASSWORD='Operator-Passw0rd!2026'
-export APPROVED_METHOD='{"type":"card","token":"tok_sim_approve_4242"}'
-export DECLINED_METHOD='{"type":"card","token":"tok_sim_decline_0001"}'
+export OPERATOR_EMAIL=operator@ecommerce.example OPERATOR_PASSWORD=   # fill in: the seeded password listed in docs/running-locally.md
+export APPROVED_CARD=tok_sim_approve_4242 DECLINED_CARD=tok_sim_decline_0001
+export APPROVED_METHOD="{\"type\":\"card\",\"token\":\"$APPROVED_CARD\"}"
+export DECLINED_METHOD="{\"type\":\"card\",\"token\":\"$DECLINED_CARD\"}"
 ```
 
 ## 4. Journey validation
@@ -102,7 +103,7 @@ slug named below.
    `postalCode` and `countryCode`. Sign out and in again; it is still listed. Attempt `POST $GW/api/v1/orders` while signed
    out: expect 401 and the cart preserved.
 9. **Place an approved order (US4).** `GET $GW/api/v1/cart` and note the `revision`. Then `POST $GW/api/v1/orders` with
-   `{"cartRevision": "<revision>", "addressId": "<address id>", "paymentMethod": {"type": "card", "token": "tok_sim_approve_4242"}}`
+   `{"cartRevision": "<revision>", "addressId": "<address id>", "paymentMethod": <APPROVED_METHOD>}`
    and `Idempotency-Key: $KEY1`. Stock is reserved synchronously before the payment attempt; expect **201** with the order
    `orderStatus` `placed` and `paymentStatus` `approved`, frozen lines and total at current prices, an emptied cart, and stock
    committed (lowered) by the ordered quantities in the catalogue. (`tok_sim_unreachable` answers 202 with `paymentStatus`

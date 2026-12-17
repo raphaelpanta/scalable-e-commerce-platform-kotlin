@@ -35,7 +35,7 @@ val OPERATOR_ID = AccountId(UUID.fromString("e5a1c3b7-2d40-4f9e-8b16-3c7d9a0f1e2
 val ADA_CONTACT = Recipient(ADA, "ada@example.test", null, listOf("email"))
 val CHARGE_REF = ProviderReference("sim_ch_000123")
 val REFUND_REF = ProviderReference("sim_rf_000045")
-const val APPROVE_TOKEN = "tok_sim_approve_4242"
+const val APPROVE_CARD = "tok_sim_approve_4242"
 
 fun fixedClock(at: Instant = NOW): Clock = Clock.fixed(at, ZoneOffset.UTC)
 
@@ -56,7 +56,7 @@ class SteppingClock(
 
 fun brl(amountMinor: Long): Money = Money(amountMinor, "BRL")
 
-fun token(value: String = APPROVE_TOKEN): PaymentMethodRef = PaymentMethodRef.of(value).getOrElse { error(it) }
+fun token(value: String = APPROVE_CARD): PaymentMethodRef = PaymentMethodRef.of(value).getOrElse { error(it) }
 
 fun newKey(): IdempotencyKey = IdempotencyKey(UUID.randomUUID())
 

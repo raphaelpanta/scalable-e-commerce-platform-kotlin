@@ -96,7 +96,7 @@ assert_contains "$LAST_OUT" "FAIL  up " "up line"
 
 test_case "--runner-host: ci profile, registry of platform/ci-runner, broker and ci-reg smoke lines, pointer; ACCESS_TOKEN never read"
 dev_env_fixture
-printf 'REPO_URL=https://github.com/o/r\nACCESS_TOKEN=ghp_runner_registration_secret_value_000\nRUNNER_WORKDIR=/srv/w\nPACT_BROKER_DB_PASSWORD=x\nPACT_BROKER_BASIC_AUTH_USERNAME=u\nPACT_BROKER_BASIC_AUTH_PASSWORD=p\n' >"$P/platform/ci-runner/.env"
+printf 'REPO_URL=https://github.com/o/r\nACCESS_TOKEN=runner-registration-value\nRUNNER_WORKDIR=/srv/w\nPACT_BROKER_DB_PASSWORD=x\nPACT_BROKER_BASIC_AUTH_USERNAME=u\nPACT_BROKER_BASIC_AUTH_PASSWORD=p\n' >"$P/platform/ci-runner/.env"
 STUB_COMPOSE_PS_JSON="$(ps_json running healthy)
 {\"Service\":\"pact-broker-db\",\"State\":\"running\",\"Health\":\"healthy\",\"Publishers\":[]}
 {\"Service\":\"pact-broker\",\"State\":\"running\",\"Health\":\"healthy\",\"Publishers\":[{\"PublishedPort\":9292}]}
@@ -110,7 +110,7 @@ assert_contains "$out" "PASS  broker     found 200      expected 200 from pact b
 assert_contains "$out" "PASS  ci-reg     found HTTP 401   expected registry answers" "registry smoke line"
 assert_contains "$out" "  broker      http://localhost:9292" "broker address"
 assert_eq 'runner host: register the runner as described in platform/ci-runner/README.md ("Register the runner")' "$(printf '%s\n' "$out" | tail -n1)" "pointer is the last line"
-assert_not_contains "$out" "ghp_runner_registration_secret_value_000" "token never printed"
+assert_not_contains "$out" "runner-registration-value" "token never printed"
 assert_eq "" "$(stub_log_grep 'ACCESS_TOKEN')" "token never passed to a command"
 assert_eq "" "$(stub_log_grep ' config \| register')" "runner never registered"
 

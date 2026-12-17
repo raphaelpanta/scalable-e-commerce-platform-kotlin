@@ -53,7 +53,7 @@ class StorefrontHarness(
     /** `POST /api/v1/orders` as ana with [key] and the storefront's checkout body; the status it answered. */
     fun checkout(
         key: String,
-        token: String = StorefrontCart.APPROVE_TOKEN,
+        token: String = StorefrontCart.APPROVE_CARD,
         revision: String = StorefrontCart.REVISION,
     ): Int = checkNotNull(placeOrder(key, token, revision).block(TIMEOUT))
 
@@ -62,7 +62,7 @@ class StorefrontHarness(
      * stub must answer slowly): the race of US4/AC2, answered 409 `order-cancelled` and stored for replays.
      */
     fun checkoutCancelledWhileCharging(key: String): Int {
-        val checkout = placeOrder(key, StorefrontCart.APPROVE_TOKEN, StorefrontCart.REVISION).toFuture()
+        val checkout = placeOrder(key, StorefrontCart.APPROVE_CARD, StorefrontCart.REVISION).toFuture()
         await().atMost(RACE_TIMEOUT).pollInterval(POLL).until { pendingOrderOf(StorefrontCaller.ANA.accountId) != null }
         val orderId = checkNotNull(pendingOrderOf(StorefrontCaller.ANA.accountId))
         val cancelled =

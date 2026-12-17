@@ -10,7 +10,7 @@ import type { Credentials } from './world.ts';
 type JsonRecord = Record<string, unknown>;
 
 /** The seeded simulated payment method that is always approved (feature 004). */
-const APPROVING_TOKEN = 'tok_sim_approve_4242';
+const APPROVING_CARD = 'tok_sim_approve_4242';
 
 export class ShopperFixtures {
   readonly #baseUrl: string;
@@ -81,7 +81,7 @@ export class ShopperFixtures {
       {
         addressId,
         cartRevision: revision,
-        paymentMethod: { type: 'card', token: APPROVING_TOKEN },
+        paymentMethod: { type: 'card', token: APPROVING_CARD },
       },
       201,
       token,
@@ -113,7 +113,7 @@ export class ShopperFixtures {
       body: JSON.stringify({
         addressId,
         cartRevision: revision,
-        paymentMethod: { type: 'card', token: 'tok_sim_approve_4242' },
+        paymentMethod: { type: 'card', token: APPROVING_CARD },
       }),
     });
     if (response.status !== 201) throw new Error(`placing the order answered ${response.status}`);

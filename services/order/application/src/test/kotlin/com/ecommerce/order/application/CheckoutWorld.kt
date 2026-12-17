@@ -16,7 +16,7 @@ import java.util.UUID
 
 val CHECKOUT_ATTEMPT = PaymentAttemptId(UUID.fromString("c2f1d0a9-5b3e-4e7a-9a60-8d1b2c3e4f50"))
 val CHECKOUT_KEY = IdempotencyKey(UUID.fromString("6f1c2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f"))
-const val CARD_TOKEN = "tok_sim_approve_4242"
+const val CARD_REFERENCE = "tok_sim_approve_4242"
 
 /** A checkout against fakes of every port. */
 class CheckoutWorld(
@@ -57,7 +57,7 @@ class CheckoutWorld(
 
     fun command(
         revision: String = "rev-1",
-        token: String = CARD_TOKEN,
+        token: String = CARD_REFERENCE,
         roles: Set<Role> = setOf(Role.SHOPPER),
     ): PlaceOrderCommand =
         PlaceOrderCommand(Caller(SHOPPER, roles), CHECKOUT_KEY, CheckoutRequest(ADDRESS_ID, revision, "card", token))

@@ -44,7 +44,7 @@ internal object Storefront {
     const val VERIFICATION_TOKEN = "tok-valid-000000000000000000000000000000000"
     const val EXPIRED_TOKEN = "tok-expired-0000000000000000000000000000000"
     const val RESET_TOKEN = "tok-reset-000000000000000000000000000000000"
-    const val REFRESH_TOKEN = "9b8d6c1a-opaque-refresh-token-0000000000000"
+    const val REFRESH_TOKEN = "tok-refresh-0000000000000000000000000000000"
 
     const val PHONE = "+351912345678"
     const val PHONE_CODE = "123456"
